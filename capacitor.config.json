@@ -1,0 +1,10 @@
+{
+  "appId": "com.mallangpost.farm",
+  "appName": "말랑 우편부 농장",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#8ED2FF",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}
