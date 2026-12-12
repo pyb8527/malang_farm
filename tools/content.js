@@ -27,7 +27,7 @@ const growMul=()=>(1+.06*facLv('soil'))*(G.built.gh?1.2:1);
 const sellMul=()=>(1+.03*facLv('trade'))*(G.built.mill?1.1:1)*(1+Math.min(.15,beauty()*.003));
 const chgMul=()=>(1+.1*facLv('charge'))*(G.built.shop?1.3:1);
 const botXpMul=()=>(1+.08*facLv('train'))*(G.built.shop?1.3:1);
-const offCap=()=>(G.built.clock?12:8)*3600;
+const offCap=()=>(G.built.balloon?24:G.built.clock?12:8)*3600;
 /* ---------- 목표 · 일일 미션 ---------- */
 const maxBotLv=()=>Math.max(1,...Object.values(G.bots).map(b=>b.lv));
 const gval=k=>k==='facsum'?facSum():k==='botlv'?maxBotLv():k==='builds'?Object.keys(G.built).length:(G.cnt[k]||0);
