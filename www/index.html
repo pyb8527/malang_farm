@@ -971,11 +971,14 @@ const EMO={'💰':'$coin','🎫':'$ticket','🔩':'$gear','💧':'$drop','📦':
 const EMO_RE=/(\p{Extended_Pictographic}️?|️)/u,EMO_G=new RegExp(EMO_RE.source,'gu');
 const EMO_KEEP=new Set(['★','☆','♥','✓','✔','✕','✖','↺','→','←','↑','↓','▲','▼','◀','▶','■','✦','™','©']);
 function emoHTML(ch){const n=EMO[ch.replace('️','')];if(!n)return'';return`<span class="emo">${n[0]==='$'?ICON[n.slice(1)]:I(n)}</span>`}
+// 바꿀 이모지가 하나라도 있을 때만 손댐. ♥ ★ 같은 '그대로 두는' 문자만 있으면 건드리지 않아야
+// 텍스트 노드를 같은 내용으로 갈아 끼우다 MutationObserver가 끝없이 다시 부르는 멈춤이 생기지 않아요.
+const emoNeeds=s=>{for(const m of s.matchAll(EMO_G))if(!EMO_KEEP.has(m[0].replace('️','')))return true;return false};
 function iconize(root){if(!root||root.nodeType!==1)return;
-  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:t=>{const p=t.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|CANVAS|TITLE)$/.test(p.nodeName)||(p.closest&&p.closest('svg')))return 2;EMO_RE.lastIndex=0;return EMO_RE.test(t.data)?1:2}});
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:t=>{const p=t.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|CANVAS|TITLE)$/.test(p.nodeName)||(p.closest&&p.closest('svg')))return 2;return emoNeeds(t.data)?1:2}});
   const L=[];while(w.nextNode())L.push(w.currentNode);
   for(const t of L){const parts=t.data.split(EMO_G);if(parts.length<2)continue;const f=document.createDocumentFragment();
-    parts.forEach((p,i)=>{if(!p)return;if(i%2&&!EMO_KEEP.has(p)){const h=emoHTML(p);if(h){const s=document.createElement('template');s.innerHTML=h;f.appendChild(s.content)}}else f.appendChild(document.createTextNode(p))});
+    parts.forEach((p,i)=>{if(!p)return;if(i%2&&!EMO_KEEP.has(p.replace('️',''))){const h=emoHTML(p);if(h){const s=document.createElement('template');s.innerHTML=h;f.appendChild(s.content)}}else f.appendChild(document.createTextNode(p))});
     t.parentNode.replaceChild(f,t)}}
 new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')iconize(m.target.parentNode);else m.addedNodes.forEach(n=>{if(n.nodeType===3)iconize(n.parentNode);else iconize(n)})}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 
