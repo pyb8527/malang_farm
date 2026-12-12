@@ -36,6 +36,9 @@ cd tools && ./build.sh      # "build ok"가 나오면 성공
 | `patch2.py` + `theme.css` `ui.js` `inv.js` `sys.js` `icons.js` | UI 디자인 시스템, 화면, 인벤토리, 업적, 설정 |
 | `patch3.py` | 월드 그래픽(바닥, 나무, 연못, 조명) |
 | `patch4.py` + `content.js` | 월드 확장, 건물, 시설, 목표, 스토리, 꾸미기, 아이콘 채우기 |
+| `patch5.py` + `art.js` | 건물 아트 v2 |
+| `patch6.py` + `map.js` | 맵 v3 (숲 경계, 시냇물, 도로망) |
+| `patch7.py` + `skin.css` | UI 스킨 v3 "우편 스토리북" — 외곽선 스티커 HUD, 젤리 버튼, 나무 핫바, 아이콘 메뉴, 아바타 로봇 목록, 에어메일 목표 카드/대화창, 토스트·배너 겹침 해결 |
 
 ### PC (Windows / Steam)
 ```
