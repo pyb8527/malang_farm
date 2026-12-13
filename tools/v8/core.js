@@ -30,3 +30,18 @@
   /* 2. 업적 뽑기권 절반 (최소 1) */
   if (typeof ACH !== 'undefined') for (const a of ACH) if (a.r > 1) a.r = Math.max(1, Math.ceil(a.r / 2));
 })();
+
+/* ---------- 게임 루프 보호: 한 프레임에서 오류가 나도 멈추지 않고 이어감 ---------- */
+loop = (o => function (now) {
+  try { return o.call(this, now); }
+  catch (e) {
+    try {
+      const L = JSON.parse(localStorage.getItem('mallang-err') || '[]');
+      L.push({ t: Date.now(), v: typeof VERSION !== 'undefined' ? VERSION : '', m: String(e && e.message), s: String(e && e.stack || '').slice(0, 600) });
+      localStorage.setItem('mallang-err', JSON.stringify(L.slice(-8)));
+      if (!loop._told) { loop._told = 1; toast('triangle-alert', '오류를 건너뛰고 계속해요', String(e && e.message).slice(0, 60)); }
+      console.error(e);
+    } catch (_) { }
+    last = now; requestAnimationFrame(loop);
+  }
+})(loop);

@@ -199,7 +199,7 @@ fx_eq('umbrella', p => {
   const PR = CanvasRenderingContext2D.prototype;
   const SC = cv.getContext('2d');
   let T = 0, INDRAW = false, SWALLOW = false, REC = false, TL = false;
-  const LREC = [], BUBQ = [];
+  const LREC = [], BUBQ = [], CLOUDC = new Map();
 
   /* Path2D 타원 기록: E(...)로 만든 경로를 알아보기 위해 */
   const _pel = Path2D.prototype.ellipse;
@@ -240,8 +240,21 @@ fx_eq('umbrella', p => {
             bOval(this, Math.round(cx), Math.round(cy), Math.max(2.5, Math.round(RX) + .5), Math.max(1.6, Math.round(RY * 2) / 2 + .3));
           } else {
             /* 구름 그림자: 픽셀 타원 + 가장자리 디더 */
+            /* 미리 그린 조각을 재사용 (매 프레임 픽셀 수천 개를 찍지 않게) */
             const X = Math.round(cx), Y = Math.round(cy), rX = Math.round(RX), rY = Math.round(RY);
-            bOval(this, X, Y, rX - 3, rY - 2); bOval(this, X, Y, rX, rY, true);
+            const ox = X - rX - 1, oy = Y - rY - 1, key = rX + ',' + rY + ',' + ((ox + oy) & 1) + ',' + st;
+            let cc = CLOUDC.get(key);
+            if (!cc) {
+              if (CLOUDC.size > 48) CLOUDC.clear();
+              cc = document.createElement('canvas'); cc.width = 2 * rX + 3; cc.height = 2 * rY + 3;
+              const q = cc.getContext('2d'); q.fillStyle = st;
+              const px = (ox + oy) & 1;
+              bOval(q, rX + 1, rY + 1, rX - 3, rY - 2);
+              /* 디더 위상을 화면 좌표와 맞춤 */
+              if (px) { q.translate(1, 0); bOval(q, rX, rY + 1, rX, rY, true); } else bOval(q, rX + 1, rY + 1, rX, rY, true);
+              CLOUDC.set(key, cc);
+            }
+            this.drawImage(cc, ox, oy);
           }
           this.restore(); return;
         }

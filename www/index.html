@@ -2304,7 +2304,7 @@ document.querySelectorAll('[data-i]').forEach(e=>e.outerHTML=ICON[e.dataset.i]);
 /* ===================================================================
    시스템: 설정 · 오디오 · 타이틀 · 업적 · 토스트 · 오프라인 보상
 =================================================================== */
-const VERSION='1.8.1';
+const VERSION='1.8.2';
 const SET=(()=>{const d={bgm:55,sfx:80,q:'high'};try{return Object.assign(d,JSON.parse(localStorage.getItem('mallang-settings')||'{}'))}catch(e){return d}})();
 const saveSet=()=>{try{localStorage.setItem('mallang-settings',JSON.stringify(SET))}catch(e){}};
 let PAUSED=true,TITLE=true,AWAY=null;
@@ -9529,7 +9529,7 @@ fx_eq('umbrella', p => {
   const PR = CanvasRenderingContext2D.prototype;
   const SC = cv.getContext('2d');
   let T = 0, INDRAW = false, SWALLOW = false, REC = false, TL = false;
-  const LREC = [], BUBQ = [];
+  const LREC = [], BUBQ = [], CLOUDC = new Map();
 
   /* Path2D 타원 기록: E(...)로 만든 경로를 알아보기 위해 */
   const _pel = Path2D.prototype.ellipse;
@@ -9570,8 +9570,21 @@ fx_eq('umbrella', p => {
             bOval(this, Math.round(cx), Math.round(cy), Math.max(2.5, Math.round(RX) + .5), Math.max(1.6, Math.round(RY * 2) / 2 + .3));
           } else {
             /* 구름 그림자: 픽셀 타원 + 가장자리 디더 */
+            /* 미리 그린 조각을 재사용 (매 프레임 픽셀 수천 개를 찍지 않게) */
             const X = Math.round(cx), Y = Math.round(cy), rX = Math.round(RX), rY = Math.round(RY);
-            bOval(this, X, Y, rX - 3, rY - 2); bOval(this, X, Y, rX, rY, true);
+            const ox = X - rX - 1, oy = Y - rY - 1, key = rX + ',' + rY + ',' + ((ox + oy) & 1) + ',' + st;
+            let cc = CLOUDC.get(key);
+            if (!cc) {
+              if (CLOUDC.size > 48) CLOUDC.clear();
+              cc = document.createElement('canvas'); cc.width = 2 * rX + 3; cc.height = 2 * rY + 3;
+              const q = cc.getContext('2d'); q.fillStyle = st;
+              const px = (ox + oy) & 1;
+              bOval(q, rX + 1, rY + 1, rX - 3, rY - 2);
+              /* 디더 위상을 화면 좌표와 맞춤 */
+              if (px) { q.translate(1, 0); bOval(q, rX, rY + 1, rX, rY, true); } else bOval(q, rX + 1, rY + 1, rX, rY, true);
+              CLOUDC.set(key, cc);
+            }
+            this.drawImage(cc, ox, oy);
           }
           this.restore(); return;
         }
@@ -11742,6 +11755,21 @@ window.__dbg={G:()=>G,R,setSpeed:s=>SPEED=s,cam,openModal,addXP,pull,bump,hideTi
   /* 2. 업적 뽑기권 절반 (최소 1) */
   if (typeof ACH !== 'undefined') for (const a of ACH) if (a.r > 1) a.r = Math.max(1, Math.ceil(a.r / 2));
 })();
+
+/* ---------- 게임 루프 보호: 한 프레임에서 오류가 나도 멈추지 않고 이어감 ---------- */
+loop = (o => function (now) {
+  try { return o.call(this, now); }
+  catch (e) {
+    try {
+      const L = JSON.parse(localStorage.getItem('mallang-err') || '[]');
+      L.push({ t: Date.now(), v: typeof VERSION !== 'undefined' ? VERSION : '', m: String(e && e.message), s: String(e && e.stack || '').slice(0, 600) });
+      localStorage.setItem('mallang-err', JSON.stringify(L.slice(-8)));
+      if (!loop._told) { loop._told = 1; toast('triangle-alert', '오류를 건너뛰고 계속해요', String(e && e.message).slice(0, 60)); }
+      console.error(e);
+    } catch (_) { }
+    last = now; requestAnimationFrame(loop);
+  }
+})(loop);
 
 
 /* ==== v8/fields.js ==== */
