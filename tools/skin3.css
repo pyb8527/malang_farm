@@ -1,0 +1,33 @@
+/* ===== 스킨 v5.1: 디테일 다듬기 ===== */
+/* 한글은 단어 단위로 줄바꿈 ("선/물" 같은 중간 끊김 방지) */
+body,#banner,.toast,.win,.dlg,#guide,.qc,.ocard,.rcard,.fcard{word-break:keep-all;overflow-wrap:break-word}
+#banner small{line-height:1.35}
+#tr .cur span[id]{white-space:nowrap}
+
+@media (max-width:600px){
+  /* 배너: 양옆 리본이 글자를 덮지 않게 안쪽 여백 확보, 지도 가운데 위로 */
+  #banner{top:44%;font-size:23px;line-height:1.2;width:calc(100vw - 72px);padding:14px 26px 12px}
+  #banner small{font-size:13.5px;margin-top:5px}
+  /* 알림: 로봇 목록 · 목표 카드를 가리지 않도록 하단 씨앗 칸 위로 */
+  #toasts{top:auto;bottom:calc(206px + env(safe-area-inset-bottom));width:auto;max-width:calc(100vw - 132px);flex-direction:column}
+  .toast{font-size:14px;padding:5px 16px 5px 5px;gap:9px;white-space:normal}
+  .toast .ti{width:34px;height:34px;border-radius:50%}
+  .toast .ti .li,.toast .ti .ico{width:19px;height:19px}
+  .toast small{font-size:11.5px}
+  /* 윗줄 재화: 한 줄 유지 */
+  #tr .cur{font-size:14px}
+  /* 씨앗 칸: 오른쪽 끝이 잘려 보이지 않게 페이드 */
+  #hotbar.ovf:not(.end){-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+}
+@media (max-width:600px){#toasts{max-width:calc(100vw - 100px)}}
+@media (max-width:385px){
+  #tr{gap:6px 4px}
+  #tr .cur{font-size:13px;height:28px;padding:0 7px 0 20px;margin-left:8px}
+  #tr .cur .ico{width:27px!important;height:27px!important}
+  .ib.glass{width:30px;height:30px}
+  #banner{font-size:21px}
+}
+@media (min-width:371px) and (max-width:385px){#tr .cur:has(.cplus){padding-right:25px}#tr .cur .cplus{width:20px;height:20px}}
+/* 재화 줄이 넘치면 단계적으로 줄임 (fitHUD) */
+#tr.t1 .cur .cplus{display:none!important}#tr.t1 .cur:has(.cplus){padding-right:8px!important}
+#tr.t2 .cur{font-size:12.5px!important;padding-left:19px!important;margin-left:7px!important}#tr.t2{column-gap:3px!important}
