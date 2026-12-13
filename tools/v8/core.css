@@ -1,0 +1,5 @@
+/* v8 코어: HUD 화폐칩용 .cur 규칙이 '공사 중' 건설 카드(.bcard.cur)에 걸려 납작해지던 문제 */
+.bcard.cur{height:auto!important;min-width:0!important;margin-left:0!important;padding:12px!important;position:static!important}
+.pi.cur{height:auto!important;min-width:0!important;margin-left:0!important;position:relative}
+.bcard.cur{color:var(--ink)!important;text-shadow:none!important;font-size:inherit!important}
+.bst.cur{height:auto!important;min-width:0!important;margin-left:0!important;padding:3px 7px!important;position:static!important;background:#FFF3D6!important;color:#B97A00!important;text-shadow:none!important;box-shadow:inset 0 0 0 2px #E8B04A!important;font-size:var(--s1)!important}

@@ -15,5 +15,7 @@ python3 patch8.py "$O"
 python3 patch9.py "$O"
 python3 patch10.py "$O"
 python3 patch11.py "$O"
+for p in patch12_*.py; do if [ -f "$p" ]; then python3 "$p" "$O"; fi; done
+python3 patch12.py "$O"
 rm -f "$T"
 node -e "const s=require('fs').readFileSync(process.argv[1],'utf8');new Function(s.match(/<script>([\s\S]*)<\/script>/)[1]);console.log('build ok')" "$O"
