@@ -1,0 +1,1190 @@
+{
+ "crops": [
+  {
+   "id": "carrot",
+   "n": "당근",
+   "lv": 1
+  },
+  {
+   "id": "tomato",
+   "n": "토마토",
+   "lv": 2
+  },
+  {
+   "id": "wheat",
+   "n": "밀",
+   "lv": 2
+  },
+  {
+   "id": "corn",
+   "n": "옥수수",
+   "lv": 3
+  },
+  {
+   "id": "potato",
+   "n": "감자",
+   "lv": 3
+  },
+  {
+   "id": "berry",
+   "n": "딸기",
+   "lv": 4
+  },
+  {
+   "id": "pumpkin",
+   "n": "호박",
+   "lv": 5
+  },
+  {
+   "id": "cabbage",
+   "n": "양배추",
+   "lv": 6
+  },
+  {
+   "id": "melon",
+   "n": "수박",
+   "lv": 7
+  },
+  {
+   "id": "pepper",
+   "n": "고추",
+   "lv": 8
+  },
+  {
+   "id": "grape",
+   "n": "포도",
+   "lv": 9
+  },
+  {
+   "id": "blueberry",
+   "n": "블루베리",
+   "lv": 10
+  },
+  {
+   "id": "sunflower",
+   "n": "해바라기",
+   "lv": 11
+  },
+  {
+   "id": "eggplant",
+   "n": "가지",
+   "lv": 12
+  },
+  {
+   "id": "pineapple",
+   "n": "파인애플",
+   "lv": 13
+  },
+  {
+   "id": "rice",
+   "n": "벼",
+   "lv": 14
+  },
+  {
+   "id": "lavender",
+   "n": "라벤더",
+   "lv": 15
+  },
+  {
+   "id": "starfruit",
+   "n": "별사과",
+   "lv": 16
+  },
+  {
+   "id": "ginseng",
+   "n": "인삼",
+   "lv": 18
+  },
+  {
+   "id": "coffee",
+   "n": "커피콩",
+   "lv": 20
+  },
+  {
+   "id": "rose",
+   "n": "무지개 장미",
+   "lv": 23
+  },
+  {
+   "id": "goldmelon",
+   "n": "황금 수박",
+   "lv": 26
+  }
+ ],
+ "goods": [
+  {
+   "id": "flour",
+   "n": "밀가루",
+   "sh": "bag",
+   "c1": "#F7EEDC",
+   "c2": "#E8C27A"
+  },
+  {
+   "id": "cornmeal",
+   "n": "옥수수가루",
+   "sh": "bag",
+   "c1": "#FFE9A8",
+   "c2": "#F2B630"
+  },
+  {
+   "id": "ricepowder",
+   "n": "쌀가루",
+   "sh": "bag",
+   "c1": "#FFFFFF",
+   "c2": "#C9D6E8"
+  },
+  {
+   "id": "carrotjuice",
+   "n": "당근 주스",
+   "sh": "bottle",
+   "c1": "#FF9A4A",
+   "c2": "#7BD389"
+  },
+  {
+   "id": "tomatojuice",
+   "n": "토마토 주스",
+   "sh": "bottle",
+   "c1": "#FF5A5A",
+   "c2": "#7BD389"
+  },
+  {
+   "id": "smoothie",
+   "n": "딸기 스무디",
+   "sh": "cup",
+   "c1": "#FF8FB0",
+   "c2": "#FFFFFF"
+  },
+  {
+   "id": "grapejuice",
+   "n": "포도 주스",
+   "sh": "bottle",
+   "c1": "#9B6BE0",
+   "c2": "#7BD389"
+  },
+  {
+   "id": "blueshake",
+   "n": "블루베리 셰이크",
+   "sh": "cup",
+   "c1": "#7A86E8",
+   "c2": "#FFFFFF"
+  },
+  {
+   "id": "pinejuice",
+   "n": "파인애플 주스",
+   "sh": "bottle",
+   "c1": "#FFC93C",
+   "c2": "#7BD389"
+  },
+  {
+   "id": "bread",
+   "n": "식빵",
+   "sh": "bread",
+   "c1": "#E8B26A",
+   "c2": "#FFF1D6"
+  },
+  {
+   "id": "potatobread",
+   "n": "감자빵",
+   "sh": "bread",
+   "c1": "#C99A66",
+   "c2": "#F5E3C8"
+  },
+  {
+   "id": "cornbread",
+   "n": "옥수수빵",
+   "sh": "bread",
+   "c1": "#F5C84A",
+   "c2": "#FFF1C2"
+  },
+  {
+   "id": "pumpkinpie",
+   "n": "호박 파이",
+   "sh": "pie",
+   "c1": "#FF9F43",
+   "c2": "#E8B26A"
+  },
+  {
+   "id": "berrycake",
+   "n": "딸기 케이크",
+   "sh": "cake",
+   "c1": "#FFFFFF",
+   "c2": "#FF5A7A"
+  },
+  {
+   "id": "ricecake",
+   "n": "무지개떡",
+   "sh": "cake",
+   "c1": "#FFD6E6",
+   "c2": "#B7E4A8"
+  },
+  {
+   "id": "berryjam",
+   "n": "딸기잼",
+   "sh": "jar",
+   "c1": "#E8384F",
+   "c2": "#FFFFFF"
+  },
+  {
+   "id": "grapejam",
+   "n": "포도잼",
+   "sh": "jar",
+   "c1": "#7B4FC0",
+   "c2": "#FFFFFF"
+  },
+  {
+   "id": "bluejam",
+   "n": "블루베리잼",
+   "sh": "jar",
+   "c1": "#4A5FC0",
+   "c2": "#FFFFFF"
+  },
+  {
+   "id": "starjam",
+   "n": "별사과잼",
+   "sh": "jar",
+   "c1": "#FFD84D",
+   "c2": "#FFFFFF"
+  },
+  {
+   "id": "tomatopickle",
+   "n": "토마토 절임",
+   "sh": "jar",
+   "c1": "#FF6B6B",
+   "c2": "#7BD389"
+  },
+  {
+   "id": "kimchi",
+   "n": "양배추 김치",
+   "sh": "bowl",
+   "c1": "#E8534A",
+   "c2": "#FFF3DC"
+  },
+  {
+   "id": "pepperpickle",
+   "n": "고추 장아찌",
+   "sh": "jar",
+   "c1": "#C0392B",
+   "c2": "#7BD389"
+  },
+  {
+   "id": "eggplantdish",
+   "n": "가지 무침",
+   "sh": "bowl",
+   "c1": "#7A4FA0",
+   "c2": "#FFF3DC"
+  },
+  {
+   "id": "grilledfish",
+   "n": "붕어구이",
+   "sh": "plate",
+   "c1": "#C98E58",
+   "c2": "#FFFFFF"
+  },
+  {
+   "id": "trouttoast",
+   "n": "송어 감자구이",
+   "sh": "plate",
+   "c1": "#F2A0A0",
+   "c2": "#FFFFFF"
+  },
+  {
+   "id": "spicystew",
+   "n": "얼큰 매운탕",
+   "sh": "bowl",
+   "c1": "#E8534A",
+   "c2": "#FFF3DC"
+  },
+  {
+   "id": "salmonsteak",
+   "n": "연어 스테이크",
+   "sh": "plate",
+   "c1": "#FF9A7A",
+   "c2": "#FFFFFF"
+  },
+  {
+   "id": "eelrice",
+   "n": "장어 덮밥",
+   "sh": "bowl",
+   "c1": "#8A5A3A",
+   "c2": "#FFFFFF"
+  },
+  {
+   "id": "lavtea",
+   "n": "라벤더 차",
+   "sh": "cup",
+   "c1": "#B7A8FF",
+   "c2": "#FFFFFF"
+  },
+  {
+   "id": "ginsengtea",
+   "n": "인삼차",
+   "sh": "cup",
+   "c1": "#D9A15F",
+   "c2": "#FFFFFF"
+  },
+  {
+   "id": "coffeecup",
+   "n": "따뜻한 커피",
+   "sh": "cup",
+   "c1": "#6B4527",
+   "c2": "#FFFFFF"
+  },
+  {
+   "id": "sunbouquet",
+   "n": "해바라기 꽃다발",
+   "sh": "bouquet",
+   "c1": "#FFD84D",
+   "c2": "#7BD389"
+  },
+  {
+   "id": "lavbag",
+   "n": "라벤더 향주머니",
+   "sh": "bag",
+   "c1": "#C9B8FF",
+   "c2": "#8A6AD0"
+  },
+  {
+   "id": "rosebouquet",
+   "n": "무지개 꽃다발",
+   "sh": "bouquet",
+   "c1": "#FF6B8B",
+   "c2": "#7BD389"
+  }
+ ],
+ "fish": [
+  {
+   "id": "crucian",
+   "n": "붕어",
+   "r": 1
+  },
+  {
+   "id": "loach",
+   "n": "미꾸라지",
+   "r": 1
+  },
+  {
+   "id": "carp",
+   "n": "잉어",
+   "r": 2
+  },
+  {
+   "id": "catfish",
+   "n": "메기",
+   "r": 2
+  },
+  {
+   "id": "goldfish",
+   "n": "금붕어",
+   "r": 3
+  },
+  {
+   "id": "koi",
+   "n": "비단잉어",
+   "r": 3
+  },
+  {
+   "id": "turtle",
+   "n": "남생이",
+   "r": 4
+  },
+  {
+   "id": "boot",
+   "n": "낡은 장화",
+   "r": 0
+  },
+  {
+   "id": "trout",
+   "n": "송어",
+   "r": 1
+  },
+  {
+   "id": "crab",
+   "n": "민물게",
+   "r": 1
+  },
+  {
+   "id": "sweetfish",
+   "n": "은어",
+   "r": 2
+  },
+  {
+   "id": "icefish",
+   "n": "빙어",
+   "r": 2
+  },
+  {
+   "id": "salmon",
+   "n": "연어",
+   "r": 2
+  },
+  {
+   "id": "eel",
+   "n": "뱀장어",
+   "r": 3
+  },
+  {
+   "id": "mandarin",
+   "n": "쏘가리",
+   "r": 3
+  },
+  {
+   "id": "sturgeon",
+   "n": "철갑상어",
+   "r": 4
+  },
+  {
+   "id": "bottle",
+   "n": "병 속의 편지",
+   "r": 3
+  }
+ ],
+ "deco": [
+  {
+   "id": "hay",
+   "n": "건초 더미"
+  },
+  {
+   "id": "flowerbed",
+   "n": "꽃밭"
+  },
+  {
+   "id": "bench",
+   "n": "나무 벤치"
+  },
+  {
+   "id": "mailbox",
+   "n": "빨간 우체통"
+  },
+  {
+   "id": "scarecrow",
+   "n": "허수아비"
+  },
+  {
+   "id": "lamp",
+   "n": "정원 가로등"
+  },
+  {
+   "id": "tulips",
+   "n": "튤립 화단"
+  },
+  {
+   "id": "birdhouse",
+   "n": "새집"
+  },
+  {
+   "id": "picnic",
+   "n": "피크닉 테이블"
+  },
+  {
+   "id": "mushroom",
+   "n": "버섯 친구"
+  },
+  {
+   "id": "arch",
+   "n": "꽃 아치"
+  },
+  {
+   "id": "statue",
+   "n": "모비 황금 동상"
+  },
+  {
+   "id": "balloon",
+   "n": "풍선 다발"
+  },
+  {
+   "id": "fence",
+   "n": "나무 울타리"
+  },
+  {
+   "id": "well",
+   "n": "돌 우물"
+  },
+  {
+   "id": "cart",
+   "n": "꽃 수레"
+  },
+  {
+   "id": "windchime",
+   "n": "풍경"
+  },
+  {
+   "id": "swing",
+   "n": "나무 그네"
+  },
+  {
+   "id": "campfire",
+   "n": "모닥불"
+  },
+  {
+   "id": "pinwheel",
+   "n": "바람개비"
+  },
+  {
+   "id": "gnome",
+   "n": "정원 요정"
+  },
+  {
+   "id": "birdbath",
+   "n": "새 물놀이대"
+  },
+  {
+   "id": "telescope",
+   "n": "별 망원경"
+  },
+  {
+   "id": "gazebo",
+   "n": "하얀 정자"
+  },
+  {
+   "id": "mailtower",
+   "n": "편지 탑"
+  },
+  {
+   "id": "rainbowarch",
+   "n": "무지개 아치"
+  },
+  {
+   "id": "mirstatue",
+   "n": "미르 은빛 동상"
+  },
+  {
+   "id": "sakura",
+   "n": "벚꽃 나무"
+  },
+  {
+   "id": "firelantern",
+   "n": "불꽃 등불"
+  },
+  {
+   "id": "scareking",
+   "n": "허수아비 왕"
+  },
+  {
+   "id": "snowman",
+   "n": "눈사람"
+  },
+  {
+   "id": "boat",
+   "n": "작은 나룻배"
+  },
+  {
+   "id": "easel",
+   "n": "하늘의 이젤"
+  },
+  {
+   "id": "herbpot",
+   "n": "약초 화분"
+  },
+  {
+   "id": "cafetable",
+   "n": "카페 테이블"
+  }
+ ],
+ "robots": [
+  {
+   "k": "m",
+   "name": "모비",
+   "job": "water",
+   "look": {
+    "name": "모비",
+    "en": "Mobi",
+    "sp": "곰",
+    "r": "R",
+    "m": "#FFE3A0",
+    "s": "#F2C66E",
+    "o": "#C98A22",
+    "a": "#FFC24D",
+    "i": "#FFF3D0",
+    "job": "water",
+    "base": [
+     4,
+     7,
+     5,
+     7,
+     4
+    ]
+   }
+  },
+  {
+   "k": "w",
+   "name": "와피",
+   "job": "harvest",
+   "look": {
+    "name": "와피",
+    "en": "Wapi",
+    "sp": "강아지",
+    "r": "R",
+    "m": "#C2F2D6",
+    "s": "#98DFB8",
+    "o": "#3E9E70",
+    "a": "#6BF2A0",
+    "i": "#86D3A8",
+    "job": "harvest",
+    "base": [
+     7,
+     4,
+     6,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "k": "n",
+   "name": "냐미",
+   "job": "build",
+   "look": {
+    "name": "냐미",
+    "en": "Nyami",
+    "sp": "고양이",
+    "r": "R",
+    "m": "#DCD5FF",
+    "s": "#BBB0F4",
+    "o": "#7A68CC",
+    "a": "#4FE3F0",
+    "i": "#F6BFE3",
+    "job": "build",
+    "base": [
+     5,
+     5,
+     7,
+     5,
+     4
+    ]
+   }
+  },
+  {
+   "k": "r",
+   "name": "라비",
+   "job": "quest",
+   "look": {
+    "name": "라비",
+    "en": "Rabi",
+    "sp": "토끼",
+    "r": "R",
+    "m": "#FFC9E0",
+    "s": "#F4A6C9",
+    "o": "#C8578A",
+    "a": "#FF8FC8",
+    "i": "#FF9FCB",
+    "job": "quest",
+    "base": [
+     6,
+     3,
+     6,
+     5,
+     7
+    ]
+   }
+  },
+  {
+   "k": "g",
+   "name": "개굴",
+   "job": "water",
+   "look": {
+    "name": "개굴",
+    "en": "Gaegul",
+    "sp": "개구리",
+    "r": "R",
+    "m": "#C8F0A0",
+    "s": "#A6DC78",
+    "o": "#4E9A3A",
+    "a": "#FFE066",
+    "i": "#F2FFD8",
+    "job": "water",
+    "base": [
+     5,
+     5,
+     6,
+     6,
+     5
+    ]
+   }
+  },
+  {
+   "k": "c",
+   "name": "삐삐",
+   "job": "plant",
+   "look": {
+    "name": "삐삐",
+    "en": "Pippi",
+    "sp": "병아리",
+    "r": "R",
+    "m": "#FFF0A0",
+    "s": "#FFE070",
+    "o": "#C9A020",
+    "a": "#FF9A4A",
+    "i": "#FFFBE0",
+    "job": "plant",
+    "base": [
+     6,
+     3,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  {
+   "k": "p",
+   "name": "펭키",
+   "job": "water",
+   "look": {
+    "name": "펭키",
+    "en": "Pengki",
+    "sp": "펭귄",
+    "r": "SR",
+    "m": "#C9E8FF",
+    "s": "#9FD0F5",
+    "o": "#3F7FB8",
+    "a": "#7FE7FF",
+    "i": "#FFFFFF",
+    "job": "water",
+    "base": [
+     4,
+     5,
+     5,
+     9,
+     4
+    ]
+   }
+  },
+  {
+   "k": "h",
+   "name": "쪼미",
+   "job": "market",
+   "look": {
+    "name": "쪼미",
+    "en": "Jjomi",
+    "sp": "햄스터",
+    "r": "SR",
+    "m": "#FFE0C4",
+    "s": "#F5C59C",
+    "o": "#C27A45",
+    "a": "#FFB36B",
+    "i": "#FFF4E8",
+    "job": "market",
+    "base": [
+     9,
+     4,
+     5,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "k": "t",
+   "name": "토리",
+   "job": "plant",
+   "look": {
+    "name": "토리",
+    "en": "Tori",
+    "sp": "다람쥐",
+    "r": "SR",
+    "m": "#FFC9AE",
+    "s": "#F4A585",
+    "o": "#C2603A",
+    "a": "#FFA36B",
+    "i": "#FFF0E6",
+    "job": "plant",
+    "base": [
+     6,
+     3,
+     8,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "k": "f",
+   "name": "코코",
+   "job": "market",
+   "look": {
+    "name": "코코",
+    "en": "Koko",
+    "sp": "여우",
+    "r": "SR",
+    "m": "#FFC08A",
+    "s": "#F5A268",
+    "o": "#C0602A",
+    "a": "#FFE066",
+    "i": "#FFF4E8",
+    "job": "market",
+    "base": [
+     8,
+     5,
+     5,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "k": "x",
+   "name": "뭉치",
+   "job": "build",
+   "look": {
+    "name": "뭉치",
+    "en": "Mungchi",
+    "sp": "판다",
+    "r": "SR",
+    "m": "#F4F6FA",
+    "s": "#DCE1EA",
+    "o": "#4A4F62",
+    "a": "#7CE08A",
+    "i": "#3A3F52",
+    "job": "build",
+    "base": [
+     4,
+     9,
+     5,
+     6,
+     4
+    ]
+   }
+  },
+  {
+   "k": "o",
+   "name": "부비",
+   "job": "all",
+   "look": {
+    "name": "부비",
+    "en": "Bubi",
+    "sp": "부엉이",
+    "r": "SSR",
+    "m": "#E9D8C4",
+    "s": "#D2B99C",
+    "o": "#8A6A4A",
+    "a": "#FFE066",
+    "i": "#FFF6E8",
+    "job": "all",
+    "base": [
+     6,
+     6,
+     6,
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "k": "u",
+   "name": "유니",
+   "job": "quest",
+   "look": {
+    "name": "유니",
+    "en": "Uni",
+    "sp": "유니콘",
+    "r": "SSR",
+    "m": "#FFF4FC",
+    "s": "#F0DDF5",
+    "o": "#A86ACB",
+    "a": "#FF8FD0",
+    "i": "#FFD6F0",
+    "job": "quest",
+    "base": [
+     7,
+     5,
+     6,
+     6,
+     9
+    ]
+   }
+  },
+  {
+   "k": "d",
+   "name": "미르",
+   "job": "build",
+   "look": {
+    "name": "미르",
+    "en": "Mir",
+    "sp": "아기 용",
+    "r": "SSR",
+    "m": "#B8F0E0",
+    "s": "#8EDCC4",
+    "o": "#2E8A70",
+    "a": "#FFB347",
+    "i": "#FFE9A8",
+    "job": "build",
+    "base": [
+     8,
+     8,
+     5,
+     6,
+     5
+    ]
+   }
+  }
+ ],
+ "residents": [
+  {
+   "k": "gran",
+   "n": "순자 할머니",
+   "style": "bun",
+   "look": {
+    "house": "A",
+    "skin": "#FFE0C2",
+    "hair": "#E6E9F0",
+    "shirt": "#BBB0F4",
+    "pants": "#8D7FD6",
+    "style": "bun"
+   }
+  },
+  {
+   "k": "kid",
+   "n": "민준이",
+   "style": "cap",
+   "look": {
+    "house": "B",
+    "skin": "#FFE6CF",
+    "hair": "#5A3A26",
+    "shirt": "#FFD84D",
+    "pants": "#5E8BE6",
+    "style": "cap"
+   }
+  },
+  {
+   "k": "baker",
+   "n": "보람 씨",
+   "style": "chef",
+   "look": {
+    "house": "C",
+    "skin": "#F6D2B0",
+    "hair": "#2B2B3A",
+    "shirt": "#FFFFFF",
+    "pants": "#C26A3E",
+    "style": "chef"
+   }
+  },
+  {
+   "k": "fisher",
+   "n": "덕배 할아버지",
+   "style": "fisher",
+   "look": {
+    "house": "house4",
+    "skin": "#F2CFA8",
+    "hair": "#D8DCE4",
+    "shirt": "#5E8BA8",
+    "pants": "#4A5A3A",
+    "style": "fisher"
+   }
+  },
+  {
+   "k": "painter",
+   "n": "하늘 씨",
+   "style": "beret",
+   "look": {
+    "house": "house5",
+    "skin": "#FFE3CC",
+    "hair": "#E87A5A",
+    "shirt": "#FFE9A8",
+    "pants": "#5A7FD0",
+    "style": "beret"
+   }
+  },
+  {
+   "k": "herb",
+   "n": "은비 선생님",
+   "style": "long",
+   "look": {
+    "house": "house6",
+    "skin": "#FBE0C8",
+    "hair": "#3A5A40",
+    "shirt": "#E8F5E0",
+    "pants": "#6A8A5A",
+    "style": "long"
+   }
+  },
+  {
+   "k": "cafe",
+   "n": "루이",
+   "style": "barista",
+   "look": {
+    "house": "house7",
+    "skin": "#F0CBA8",
+    "hair": "#4A3424",
+    "shirt": "#3E4A5A",
+    "pants": "#2B2B3A",
+    "style": "barista"
+   }
+  }
+ ],
+ "buildings": [
+  {
+   "id": "field4",
+   "n": "밭 넓히기 4×4",
+   "site": "field"
+  },
+  {
+   "id": "tank2",
+   "n": "물탱크 Lv2",
+   "site": "tank"
+  },
+  {
+   "id": "dock2",
+   "n": "충전 도크 +1",
+   "site": "charger"
+  },
+  {
+   "id": "shed2",
+   "n": "창고 확장",
+   "site": "shed"
+  },
+  {
+   "id": "house2",
+   "n": "민준이네 집",
+   "site": "houseB"
+  },
+  {
+   "id": "field5",
+   "n": "밭 넓히기 5×5",
+   "site": "field"
+  },
+  {
+   "id": "lamps",
+   "n": "마을 가로등",
+   "site": "lamps"
+  },
+  {
+   "id": "tank3",
+   "n": "물탱크 Lv3",
+   "site": "tank"
+  },
+  {
+   "id": "dock3",
+   "n": "충전 도크 +1",
+   "site": "charger"
+  },
+  {
+   "id": "house3",
+   "n": "보람 빵집",
+   "site": "houseC"
+  },
+  {
+   "id": "field6",
+   "n": "밭 넓히기 6×6",
+   "site": "field"
+  },
+  {
+   "id": "shed3",
+   "n": "창고 확장 2",
+   "site": "shed"
+  },
+  {
+   "id": "east",
+   "n": "동쪽 언덕 개척",
+   "site": "east"
+  },
+  {
+   "id": "mill",
+   "n": "풍차",
+   "site": "mill"
+  },
+  {
+   "id": "gh",
+   "n": "유리 온실",
+   "site": "gh"
+  },
+  {
+   "id": "shop",
+   "n": "로봇 정비소",
+   "site": "shop"
+  },
+  {
+   "id": "fount",
+   "n": "분수 광장",
+   "site": "fount"
+  },
+  {
+   "id": "south",
+   "n": "남쪽 숲 개척",
+   "site": "south"
+  },
+  {
+   "id": "bee",
+   "n": "양봉장",
+   "site": "bee"
+  },
+  {
+   "id": "annex",
+   "n": "우체국 별관",
+   "site": "annex"
+  },
+  {
+   "id": "clock",
+   "n": "시계탑",
+   "site": "clock"
+  },
+  {
+   "id": "workshop",
+   "n": "말랑 공방",
+   "site": "workshop"
+  },
+  {
+   "id": "house4",
+   "n": "덕배 할아버지네 오두막",
+   "site": "house4"
+  },
+  {
+   "id": "dock",
+   "n": "강변 낚시터",
+   "site": "dock"
+  },
+  {
+   "id": "house5",
+   "n": "하늘 화실",
+   "site": "house5"
+  },
+  {
+   "id": "house6",
+   "n": "은비 약초방",
+   "site": "house6"
+  },
+  {
+   "id": "house7",
+   "n": "카페 루이",
+   "site": "house7"
+  },
+  {
+   "id": "balloon",
+   "n": "하늘 우편 열기구장",
+   "site": "balloon"
+  }
+ ],
+ "machines": [
+  {
+   "id": "quern",
+   "n": "맷돌"
+  },
+  {
+   "id": "juicer",
+   "n": "주스 믹서"
+  },
+  {
+   "id": "oven",
+   "n": "빵 오븐"
+  },
+  {
+   "id": "jam",
+   "n": "잼 냄비"
+  },
+  {
+   "id": "pickle",
+   "n": "절임 항아리"
+  },
+  {
+   "id": "grill",
+   "n": "생선 그릴"
+  },
+  {
+   "id": "tea",
+   "n": "찻주전자"
+  },
+  {
+   "id": "florist",
+   "n": "꽃꽂이대"
+  }
+ ]
+}
