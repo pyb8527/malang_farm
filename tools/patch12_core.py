@@ -44,6 +44,9 @@ rep("else{G.tix+=2}G.cnt.hev", "else{G.tix+=1}G.cnt.hev")
 rep("tix:5,deco:deco.id", "tix:3,deco:deco.id")
 rep("`🎉 축제 주문 완료!`,`💰+${o.c.toLocaleString()} · 🎫+${own?8:5}", "`🎉 축제 주문 완료!`,`💰+${o.c.toLocaleString()} · 🎫+${own?6:3}")
 
+# 스토리 장: 첫 장 3 → 2, 나머지 2 → 1
+rep("const tx=s.id==='c0'?3:2;", "const tx=s.id==='c0'?2:1;")
+
 # ---------- 남쪽 개척 공사장: 새 다리 자리 ----------
 rep("if(s==='south')return{x:25.6,y:25.4,r:1.2};", "if(s==='south')return{x:22.4,y:25.2,r:1.2};")
 

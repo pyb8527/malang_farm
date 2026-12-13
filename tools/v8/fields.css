@@ -1,0 +1,53 @@
+/* v8 여러 밭: 핫바 밭 버튼 · 밭 관리 창 */
+#hotbar .fslot{flex:none;margin-right:4px}
+#hotbar .fslot .fnum{position:absolute;left:0;right:0;top:9%;text-align:center;font-family:var(--disp);font-weight:normal;font-size:22px;line-height:1;color:#5E3A1E}
+#hotbar .fslot .k{color:#3E6E2E}
+#hotbar .fslot .pr{white-space:nowrap}
+.fldm{display:flex;flex-direction:column;gap:10px}
+.fldm .bnote{margin-bottom:0}
+.fldm .fl-fcard{background:var(--card,#fff);border:2.5px solid var(--line);box-shadow:0 4px 0 var(--line);border-radius:16px;padding:10px 12px;cursor:pointer;min-width:0}
+.fldm .fl-fcard.on{border-color:#E0A526;box-shadow:0 4px 0 #C98A22,0 0 0 2px rgba(255,210,80,.45)}
+.fldm .fl-fcard.lk{cursor:default;opacity:.78}
+.fldm .fl-fhd{display:flex;align-items:center;gap:7px;min-width:0}
+.fldm .fl-fhd b{font-family:var(--disp);font-weight:normal;font-size:16px;white-space:nowrap}
+.fldm .fl-fhd .sp,.fldm .fl-fsec .sp{flex:1}
+.fldm .fl-fno{width:22px;height:22px;flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center;background:#7A5530;color:#FFF3D6;font-family:var(--disp);font-size:13px}
+.fldm .fl-fcard.on .fl-fno{background:#E0A526;color:#4A2D16}
+.fldm .fl-fsz{font-size:11.5px;color:var(--ink3);white-space:nowrap}
+.fldm .fl-fcur,.fldm .fl-fpick,.fldm .fl-fneed{display:inline-flex;align-items:center;gap:3px;font-size:12px;white-space:nowrap;border-radius:8px;padding:2px 7px;flex:none}
+.fldm .fl-fcur{background:#FFE7A0;color:#7A4A10}
+.fldm .fl-fpick{background:var(--soft,#F3E7D3);color:var(--ink2)}
+.fldm .fl-fneed{background:var(--soft,#F3E7D3);color:var(--ink3)}
+.fldm .fl-fcur .li,.fldm .fl-fneed .li{width:13px;height:13px}
+.fldm .fl-fdesc{font-size:12px;color:var(--ink2);margin-top:5px;line-height:1.4}
+.fldm .fl-frow2{display:flex;align-items:center;gap:8px;margin-top:7px;min-width:0}
+.fldm .fl-fimg{width:38px;height:38px;flex:none;image-rendering:pixelated}
+.fldm .fl-fcn{display:flex;flex-direction:column;min-width:0;flex:1}
+.fldm .fl-fcn b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fldm .fl-fcn small{font-size:11px;color:var(--ink3);white-space:nowrap}
+.fldm .fl-fst{display:flex;gap:5px;flex:none}
+.fldm .fl-fst span{display:inline-flex;align-items:center;gap:2px;font-size:12px;color:var(--ink2);background:var(--soft,#F3E7D3);border-radius:8px;padding:2px 6px;white-space:nowrap}
+.fldm .fl-fst span.dry{background:#DCEBFF;color:#24507E}
+.fldm .fl-fst span.rp{background:#E3F4CF;color:#2F6B2C}
+.fldm .fl-fst .li{width:13px;height:13px}
+.fldm .fl-fseeds{display:flex;gap:5px;overflow-x:auto;margin-top:8px;padding:2px 2px 5px;scrollbar-width:thin}
+.fldm .fl-fseed{flex:none;width:40px;height:40px;padding:0;border-radius:10px;border:2px solid var(--line);background:#FFFBF0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.fldm .fl-fseed img{width:32px;height:32px;image-rendering:pixelated;pointer-events:none}
+.fldm .fl-fseed.on{border-color:#E0A526;background:#FFEFA8;box-shadow:0 0 0 2px rgba(255,210,80,.5)}
+.fldm .fl-fsec{display:flex;align-items:center;gap:6px;margin-top:4px;font-family:var(--disp);font-size:15px;color:var(--ink)}
+.fldm .fl-fsec .li{width:17px;height:17px}
+.fldm .fl-fsec small{font-family:var(--font);font-size:11.5px;color:var(--ink3)}
+.fldm .fl-fempty{font-size:12.5px;text-align:center;line-height:1.5;padding:10px}
+.fldm .fl-fbots{display:flex;flex-direction:column;gap:6px}
+.fldm .fl-fbot{display:flex;align-items:center;gap:8px;background:var(--card,#fff);border:2px solid var(--line);border-radius:12px;padding:6px 8px;min-width:0}
+.fldm .fl-fbot>img{width:34px;height:34px;flex:none;image-rendering:pixelated}
+.fldm .fl-fbn{display:flex;flex-direction:column;min-width:0;flex:1}
+.fldm .fl-fbn b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fldm .fl-fbn small{font-size:11px;color:var(--ink3);white-space:nowrap}
+.fldm .fl-ftg{display:flex;gap:4px;flex:none}
+.fldm .fl-ftg button{height:30px;min-width:40px;padding:0 7px;border-radius:9px;border:2px solid var(--line);background:#FFFBF0;color:var(--ink2);font-family:var(--disp);font-size:13px;cursor:pointer;white-space:nowrap}
+.fldm .fl-ftg button.on{background:#7DBA56;border-color:#3E7A43;color:#fff}
+@media (max-width:380px){.fldm .fl-ftg button{min-width:34px;padding:0 5px;font-size:12px}.fldm .fl-fst span{padding:2px 4px}}
+.fldm .fl-facts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.fldm .fl-facts .btn{flex:1 1 auto;min-width:0;white-space:nowrap;justify-content:center}
+.fldm .fl-facts .btn .li{width:15px;height:15px;margin-right:3px;flex:none}
