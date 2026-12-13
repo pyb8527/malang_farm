@@ -2305,8 +2305,8 @@ function eqSp(k,key){const b=G.bots[k];let v=0;for(const s of['hat','tool','back
 =================================================================== */
 G.fac=G.fac||{};G.cnt=G.cnt||{};G.story=G.story||{};G.deco=G.deco||[];G.decoInv=G.decoInv||{};G.daily=G.daily||null;G.goal=G.goal||null;G.honey=G.honey||0;G.wishDay=G.wishDay||0;
 const OL2='#5E3A1E';
-const REG={east:{x0:44,y0:0,x1:62,y1:26,n:'동쪽 언덕',lab:[46.2,10.2]},south:{x0:0,y0:26,x1:62,y1:34,n:'남쪽 숲',lab:[25.5,27.6]}};
-const NB={mill:{x:47.6,y:7.8,r:1.8},gh:{x:50.2,y:18.8,r:2},shop:{x:56.2,y:8.6,r:1.9},fount:{x:56.6,y:17.4,r:1.6},bee:{x:7.4,y:30.4,r:1.4},annex:{x:21.6,y:31,r:1.9},clock:{x:38.4,y:30.6,r:1.4}};
+const REG={east:{x0:44,y0:0,x1:62,y1:26,n:'동쪽 언덕',lab:[51.4,10.6]},south:{x0:0,y0:26,x1:62,y1:34,n:'남쪽 숲',lab:[13.6,28.4]}};
+const NB={mill:{x:47.6,y:9.6,r:1.8},gh:{x:54.2,y:19.2,r:2},shop:{x:55.4,y:9.6,r:1.9},fount:{x:50.6,y:16.9,r:1.6},bee:{x:8.2,y:30.2,r:1.4},annex:{x:18.8,y:30.4,r:1.9},clock:{x:36.6,y:30.6,r:1.4}};
 const BICON={field4:'sprout',field5:'sprout',field6:'sprout',tank2:'droplet',tank3:'droplet',dock2:'zap',dock3:'zap',shed2:'package',shed3:'package',house2:'house',house3:'croissant',lamps:'lightbulb',east:'map',south:'trees',mill:'wind',gh:'flower-2',shop:'wrench',fount:'sparkles',bee:'hexagon',annex:'mail',clock:'clock'};
 const regionOpen=k=>!!G.built[k];
 const camW=()=>G.built.east?WW:44+3.2,camH=()=>G.built.south?WH:26+3.2;
@@ -2585,13 +2585,13 @@ const GB=Object.fromEntries(GOODS.map(g=>[g.id,g]));
 
 /* ---------- 신규 건물 (NB 자리) ---------- reg: main | east | south */
 const NB2={
-  workshop:{x:20.6,y:21.4,r:2,reg:'main'},
-  house4:{x:7.4,y:22.6,r:1.8,reg:'main'},
-  dock:{x:14.2,y:24.4,r:1.4,reg:'main'},
-  house5:{x:46.8,y:16.6,r:1.8,reg:'east'},
-  house6:{x:30.8,y:30.9,r:1.8,reg:'south'},
-  house7:{x:47.4,y:30.4,r:1.8,reg:'south'},
-  balloon:{x:40.2,y:21.2,r:2,reg:'main'}};
+  workshop:{x:31.6,y:19.4,r:2,reg:'main'},
+  house4:{x:17.4,y:19.4,r:1.8,reg:'main'},
+  dock:{x:16.2,y:24.4,r:1.4,reg:'main'},
+  house5:{x:46.6,y:19.2,r:1.8,reg:'east'},
+  house6:{x:26.4,y:30.4,r:1.8,reg:'south'},
+  house7:{x:45.6,y:30.4,r:1.8,reg:'south'},
+  balloon:{x:38.2,y:19.6,r:2,reg:'main'}};
 const BUILDS2=[
   {id:'workshop',n:'말랑 공방',d:'작물을 가공품으로 만들어요 · 주문 게시판',lv:4,cost:250,work:22,site:'workshop'},
   {id:'house4',n:'덕배 할아버지네 오두막',d:'낚시꾼 덕배 할아버지가 이사 와요 · 연못 낚시',lv:6,cost:500,work:26,site:'house4'},
@@ -3807,34 +3807,35 @@ function makeThumbs(){
 =================================================================== */
 const WW=62,WH=34;
 const FX=14,FY=8;
-const P={CHG:{x:8.2,y:13.6},TANK:{x:7.6,y:8.6},POND:{x:3.8,y:7.6},HOME:{x:11,y:19},GACHA:{x:15.2,y:18.8},
-  SHED:{x:24.4,y:7.8},SHIP:{x:22.2,y:8.6},BOARD:{x:28.6,y:10.6},A:{x:31.6,y:7.8},B:{x:36.4,y:8.6},C:{x:32.2,y:17.4},EXIT:{x:62.5,y:12.4}};
+const P={CHG:{x:7.4,y:13.3},TANK:{x:8.6,y:8.7},POND:{x:4.2,y:7.4},HOME:{x:7.6,y:19.4},GACHA:{x:12.9,y:19.3},
+  SHED:{x:25,y:9.3},SHIP:{x:27.9,y:9.7},BOARD:{x:33.9,y:11.9},A:{x:31.2,y:9.4},B:{x:36.6,y:9.4},C:{x:25.6,y:19.4},EXIT:{x:62.5,y:12.5}};
 Object.assign(P,Object.fromEntries(Object.entries(NB2).map(([k,v])=>[k,{x:v.x,y:v.y}])));
-const SPOT={tank:{x:8.8,y:9.6},shed:{x:23.6,y:9},queue:{x:10.4,y:15},home:{x:12.4,y:19.6},board:{x:29.2,y:11.6}};
-const ROUTE=[{x:22.6,y:12.5},{x:26,y:11.95},{x:30,y:12.3},{x:34,y:11.9},{x:38,y:12.2},{x:42,y:12.3},{x:48,y:12.4},{x:54,y:12.3},{x:59,y:12.4},{x:62.6,y:12.4}];
+const SPOT={tank:{x:10.2,y:9.8},shed:{x:25,y:10.4},queue:{x:11,y:15.4},home:{x:10.4,y:20.1},board:{x:34.6,y:12.9}};
+const ROUTE=[{x:25,y:12.5},{x:30,y:12.5},{x:36,y:12.5},{x:42,y:12.5},{x:48,y:12.5},{x:54,y:12.5},{x:59,y:12.5},{x:62.6,y:12.5}];
 const PATHS=[
- [[26.9,18.6],[24.2,20.2],[21.6,21.7]],[[13.4,19.3],[11,21.2],[8.8,22.6],[7.6,22.9]],[[11,21.2],[13.1,23.1],[14.2,23.8]],[[48,12.4],[47.4,14.6],[46.9,16.9]],[[29.5,27.2],[30.4,29],[30.8,31.2]],[[38.4,30.8],[43,30.4],[47.4,30.7]],[[38,12.2],[39.4,16],[40.2,21.5]],
- [[12.4,15.3],[15,15.4],[17,15.3],[19.6,15.1],[21.2,14.2],[22.4,12.6],[24,12.05],[26,11.95],[30,12.3],[34,11.95],[38,12.2],[41,12.35],[45,12.4],[48,12.4],[52,12.3],[56.3,12.35],[59,12.4],[63.5,12.4]],
- [[12.4,15.3],[10.8,14.7],[8.3,14.4]],[[10.8,14.7],[10.9,12.4],[10.1,10.6],[8.8,9.7],[6.8,9.0]],
- [[12.4,15.3],[13.5,16.8],[13.4,19.3],[12.2,19.6],[11,19.2]],[[13.4,18.5],[14.6,19],[15.2,19.1]],
- [[23.5,12.15],[24.2,10.2],[24.4,7.7]],[[24.05,10.7],[23,9.6],[22.3,9.1]],[[26,11.95],[28.3,10.9]],
- [[30,12.3],[31.2,9.8],[31.6,7.7]],[[34,11.95],[36,10],[36.4,8.5]],
- [[29.8,12.4],[29.4,15.2],[29.6,17.4],[30.4,18.4],[31.6,18.3],[32.2,17.4]],
- [[29.5,16.4],[27.6,20.4],[26.1,23.4],[25.65,25.45],[25.55,27.5]],
- [[25.55,27.5],[20,28.2],[14,28.4],[9.5,29.6],[7.4,30.3]],[[22.6,28],[21.8,29.6],[21.6,30.9]],[[25.55,27.5],[30,28],[34,28.6],[37.4,29.6],[38.4,30.5]],
- [[47.6,12.4],[47.6,9.4],[47.6,7.7]],[[56.2,8.5],[56.3,12.35],[56.6,16.5]],[[50.2,12.35],[50.2,18.7]]];
+ [[22.4,12.5],[64,12.5]],
+ [[22.4,12.5],[22.4,31.5]],
+ [[5.4,20.6],[40.4,20.6]],
+ [[11,9.8],[11,20.6]],
+ [[8.4,9.8],[11,9.8]],[[5.6,14.1],[11,14.1]],[[11,11.4],[13.4,11.4]],
+ [[25,10],[25,12.5]],
+ [[16.2,20.6],[16.2,23.7]],
+ [[47.6,10],[47.6,12.5]],[[55.4,10],[55.4,12.5]],
+ [[50.6,12.5],[50.6,20.4]],[[44.6,20.4],[56.8,20.4]],
+ [[4.6,31.5],[50.6,31.5]]];
+const PLAZAS=[{x0:28.4,y0:10.4,x1:39.4,y1:14.6},{cx:50.6,cy:16.5,r:2.1}];
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const near=(x,y,list,r)=>list.some(p=>Math.hypot(x-p[0],y-p[1])<r);
 function distSeg(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay;const t=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy)));return Math.hypot(px-ax-dx*t,py-ay-dy*t)}
 const onPath=(x,y,r)=>PATHS.some(pl=>pl.some((p,i)=>i&&distSeg(x,y,pl[i-1][0],pl[i-1][1],p[0],p[1])<r));
-const KEEP=[...Object.values(NB2).map(n=>[n.x,n.y-1,n.r+1.3]),[FX+3,FY+3,5.6],[P.CHG.x,P.CHG.y-.4,2.4],[P.TANK.x,P.TANK.y-.6,2],[P.POND.x,P.POND.y,3.4],[P.HOME.x,P.HOME.y-1,2.6],[P.GACHA.x,P.GACHA.y-.6,1.4],[P.SHED.x,P.SHED.y-1,2.4],[P.SHIP.x,P.SHIP.y,1.2],[P.BOARD.x,P.BOARD.y,1.6],[P.A.x,P.A.y-1,2.6],[P.B.x,P.B.y-1,2.6],[P.C.x,P.C.y-1,2.6],[47.6,7,3.2],[50.2,18.2,3.8],[56.2,8,3.4],[56.6,17,3.2],[7.4,30,3],[21.6,30.6,3.4],[38.4,29.8,3],[46.2,10.2,1.8],[25.5,27.6,1.6]];
+const KEEP=[...Object.values(NB2).map(n=>[n.x,n.y-1,n.r+1.3]),...Object.values(NB).map(n=>[n.x,n.y-.9,n.r+1.4]),[FX+3,FY+3,5.6],[P.CHG.x,P.CHG.y-.8,2.6],[P.TANK.x,P.TANK.y-.8,1.8],[P.POND.x,P.POND.y,3.4],[P.HOME.x,P.HOME.y-1,2.6],[P.GACHA.x,P.GACHA.y-.6,1.4],[P.SHED.x,P.SHED.y-1,2.4],[P.SHIP.x,P.SHIP.y,1.2],[P.A.x,P.A.y-1,2.6],[P.B.x,P.B.y-1,2.6],[P.C.x,P.C.y-1,2.6],[REG.east.lab[0],REG.east.lab[1],1.8],[REG.south.lab[0],REG.south.lab[1],1.6],[40.5,11,1],...Array.from({length:32},(_,i)=>[4.6+i*1.5,32.2,1.25]),...PLAZAS.flatMap(q=>q.r?[[q.cx,q.cy,q.r+.6]]:Array.from({length:Math.ceil((q.x1-q.x0)/1.5)+1},(_,i)=>[[Math.min(q.x1,q.x0+i*1.5),q.y0,1.2],[Math.min(q.x1,q.x0+i*1.5),(q.y0+q.y1)/2,2.4],[Math.min(q.x1,q.x0+i*1.5),q.y1,1.2]]).flat())];
 const free=(x,y)=>!near(x,y,KEEP.map(k=>[k[0],k[1]]),0)&&KEEP.every(([a,b,r])=>Math.hypot(x-a,y-b)>r)&&!onPath(x,y,1.1);
 /* ===================================================================
    맵 v3 — 설계된 지형: 숲 경계 · 시냇물과 다리 · 돌 광장 · 구역별 성격
 =================================================================== */
 const RIVER=[[43.7,-1.5],[43.3,3],[43.9,7.5],[43.15,12.4],[42.6,16.5],[43.3,20.5],[42.2,24.2],[39.5,25.4],[34,25.1],[29,25.6],[25.65,25.45],[21,25.1],[15,25.7],[9,25.2],[3,25.6],[-1.5,25.4]];
 function riverD(x,y){let d=1e9;for(let i=1;i<RIVER.length;i++){const a=RIVER[i-1],b=RIVER[i];d=Math.min(d,distSeg(x,y,a[0],a[1],b[0],b[1]))}return d}
-const BRIDGES=[{x:43.15,y:12.4,dir:'h',len:3.6},{x:25.65,y:25.45,dir:'v',len:3.2}];
+const BRIDGES=[{x:43.15,y:12.5,dir:'h',len:3.6},{x:22.4,y:25.2,dir:'v',len:3.2}];
 const ZONE=(x,y)=>y>25.8?'forest':x>44?'meadow':'farm';
 const TREES=[];
 {const ok=(x,y,sp=.9)=>free(x,y)&&riverD(x,y)>1.5&&!TREES.some(t=>Math.abs(t.x-x)<sp&&Math.abs(t.y-y)<sp*.75);
@@ -3849,14 +3850,14 @@ const TREES=[];
  // 2. 숲 (남쪽): 침엽수 군락이 빽빽
  for(let i=0,tr=0;i<120&&tr<4000;tr++){const x=1+rnd()*(WW-2),y=27+rnd()*6.5;if(put(x,y,rnd()<.72?'pine':'round',0,.9+rnd()*.35))i++}
  // 3. 농장 · 마을 군락 (몇 그루씩 모인 덤불숲)
- const GROVES=[[19.5,3.8,7],[2.8,18,6],[6.5,22.8,8],[16.5,23.2,6],[36.5,21.6,7],[39.6,4.2,6],[30.6,22.8,5],[20.4,16.8,3],[40.2,15.6,4]];
+ const GROVES=[[18,4.4,7],[2.6,16.4,4],[6,23.4,6],[29.6,23.4,6],[36.4,23.2,5],[40,5.4,6],[33.6,5,4],[40.6,16.4,3],[19.6,23.4,3]];
  for(const [cx,cy,n] of GROVES){let c=0;for(let tr=0;c<n&&tr<200;tr++){const a=rnd()*6.28,d=Math.sqrt(rnd())*2.1;if(put(cx+Math.cos(a)*d,cy+Math.sin(a)*d*.7,rnd()<.3?'pine':'round',rnd()<.18))c++}}
  // 4. 동쪽 과수원 (줄 맞춘 과일나무) + 초원 군락
  for(let x=45.6;x<54;x+=1.75)for(const y of[22.4,23.8])put(x+(rnd()-.5)*.1,y,'round',1,.82);
  for(let x=52.2;x<56;x+=1.7)for(const y of[3.6,5])put(x,y,'round',1,.82);
- for(const [cx,cy,n] of[[59,14,5],[46.4,16,4],[53.5,13.8,3]]){let c=0;for(let tr=0;c<n&&tr<150;tr++){const a=rnd()*6.28,d=Math.sqrt(rnd())*1.8;if(put(cx+Math.cos(a)*d,cy+Math.sin(a)*d*.7,'round',0))c++}}
+ for(const [cx,cy,n] of[[58.8,15,4],[45,15.6,2],[57.6,6.4,3]]){let c=0;for(let tr=0;c<n&&tr<150;tr++){const a=rnd()*6.28,d=Math.sqrt(rnd())*1.8;if(put(cx+Math.cos(a)*d,cy+Math.sin(a)*d*.7,'round',0))c++}}
  // 5. 홀로 선 나무 몇 그루
- for(const [x,y] of[[17.6,10],[33.8,14.6],[24,17],[5,15.6],[48.6,3.6]])put(x,y,'round',rnd()<.3);
+ for(const [x,y] of[[27.2,16.2],[20.2,16.4],[40.6,9.4],[44.8,15.8],[56.8,15.6],[48.6,4.2]])put(x,y,'round',rnd()<.3);
 }
 const BUSH=[];{const okB=(x,y)=>free(x,y)&&riverD(x,y)>1.2&&!TREES.some(t=>Math.hypot(t.x-x,t.y-y)<.6)&&!BUSH.some(b=>Math.hypot(b.x-x,b.y-y)<.8);
  // 숲 가장자리 · 물가를 따라 덤불
@@ -3912,10 +3913,12 @@ function drawRiverFX(t){if(!RIVPTS){RIVPTS=[];for(let i=1;i<RIVER.length;i++){co
 function picket(x1,x2,y){const n=Math.max(2,Math.round((x2-x1)/14));ctx.fillStyle='rgba(40,28,12,.2)';ctx.fillRect(x1,y-1,x2-x1,4);
   ctx.fillStyle='#D9CDB2';ctx.fillRect(x1,y-15,x2-x1,3);ctx.fillRect(x1,y-7,x2-x1,3);
   for(let i=0;i<=n;i++){const px=x1+(x2-x1)*i/n;ctx.fillStyle='#EFE6D2';ctx.beginPath();ctx.moveTo(px-3,y);ctx.lineTo(px-3,y-19);ctx.lineTo(px,y-23);ctx.lineTo(px+3,y-19);ctx.lineTo(px+3,y);ctx.closePath();ctx.fill();ctx.strokeStyle=AOL;ctx.lineWidth=.9;ctx.stroke();ctx.fillStyle='rgba(0,0,0,.12)';ctx.fillRect(px+1,y-19,2,19)}}
+const PLAZA_PROPS=[['flowerbed',30.3,11.6],['flowerbed',37.5,11.6],['bench',31.4,14.3],['bench',36.4,14.3],['tulips',29.4,14.2],['tulips',38.4,14.2]];
 function mapObjects(add,t){
+  if(typeof pxHas==='function')for(const [n,x,y] of PLAZA_PROPS)if(pxHas('deco:'+n))add(y*TS,()=>{ctx.save();ctx.translate(x*TS,y*TS);pxAt(ctx,'deco:'+n);ctx.restore()});
   for(const k of['A','B']){const built=k==='A'||G.built.house2;if(!built)continue;const h=P[k],y=(h.y+.95)*TS;
     add(y,()=>{picket((h.x-2.2)*TS,(h.x-.6)*TS,y);picket((h.x+.6)*TS,(h.x+2.2)*TS,y)})}
-  {const y=20*TS;add(y,()=>{picket(7.6*TS,10.3*TS,y)})}}
+  {const y=19.9*TS;add(y,()=>{picket(4.8*TS,6.2*TS,y)})}}
 
 const TREESPR=[];
 function makeTreeSprites(){const V=[{kind:'pine'},{kind:'pine'},{kind:'round',pal:0},{kind:'round',pal:1},{kind:'round',pal:2},{kind:'round',pal:3},{kind:'round',pal:4},{kind:'round',pal:1,fruit:1}];
@@ -8908,9 +8911,10 @@ function pxGround(sk) {
     const dp = dmin(GP, x, y);
     if (dp < .64) { const e = dp + (hash(px, py) - .5) * .05; B[o] = e < .36 ? dirt[3] : e < .52 ? dirt[2] : e < .6 ? dirt[1] : gr[0]; if (e < .52 && hash(px * 3, py * 7) < .012) { B[o] = dirt[0]; } }
     /* 돌 광장 */
-    const dv = dmin(GV, x, y), ds = dmin(GS2, x, y), pe = ((x - 29.7) / 2.6) ** 2 + ((y - 11.7) / 1.9) ** 2;
-    const inP = dv < .52 || ds < .35 || pe < 1, edgeP = !inP && (dv < .58 || ds < .41 || pe < 1.1);
-    if (inP) { const row = Math.floor(py / 5), off = (row & 1) * 4, col = Math.floor((px + off) / 8), lx = (px + off) % 8, ly = py % 5; const hv = hash(col, row); B[o] = lx === 0 || ly === 0 ? cob[0] : ly === 1 && lx < 6 ? cob[3] : ly === 4 ? cob[1] : hv < .5 ? cob[2] : cob[1]; if (win && ly > 0 && lx > 0 && hash(px, py) < .5) B[o] = C('#F2F6FA'); }
+    let inP = false, edgeP = false;
+    if (typeof PLAZAS !== 'undefined') { for (const q of PLAZAS) { if (q.r) { const d = Math.hypot(x - q.cx, (y - q.cy) * 1.25); if (d < q.r) inP = true; else if (d < q.r + .07) edgeP = true; } else { if (x > q.x0 && x < q.x1 && y > q.y0 && y < q.y1) { inP = true; q.rim = Math.min(x - q.x0, q.x1 - x, y - q.y0, q.y1 - y) < .32; const cx = (q.x0 + q.x1) / 2, cy = (q.y0 + q.y1) / 2 + .7, rr = Math.hypot(x - cx, (y - cy) * 1.4); q.ring = rr > 1.05 && rr < 1.35 ? 2 : 0; } else if (x > q.x0 - .07 && x < q.x1 + .07 && y > q.y0 - .07 && y < q.y1 + .1) edgeP = true; } } }
+    else { const dv = dmin(GV, x, y), ds = dmin(GS2, x, y), pe = ((x - 29.7) / 2.6) ** 2 + ((y - 11.7) / 1.9) ** 2; inP = dv < .52 || ds < .35 || pe < 1; edgeP = !inP && (dv < .58 || ds < .41 || pe < 1.1); }
+    if (inP) { const row = Math.floor(py / 5), off = (row & 1) * 4, col = Math.floor((px + off) / 8), lx = (px + off) % 8, ly = py % 5; const hv = hash(col, row); B[o] = lx === 0 || ly === 0 ? cob[0] : ly === 1 && lx < 6 ? cob[3] : ly === 4 ? cob[1] : hv < .5 ? cob[2] : cob[1]; const qq = typeof PLAZAS !== 'undefined' && PLAZAS.find(q => !q.r && x > q.x0 && x < q.x1 && y > q.y0 && y < q.y1); if (qq && (qq.rim || qq.ring)) { const ring = qq.ring === 2, cen = qq.ring === 1; B[o] = lx === 0 || ly === 0 ? cob[4] : ring || qq.rim ? (ly === 1 ? cob[2] : C('#978C78')) : B[o]; } if (win && ly > 0 && lx > 0 && hash(px, py) < .5) B[o] = C('#F2F6FA'); }
     else if (edgeP) B[o] = cob[4];
     /* 강 */
     const dr = dmin(GR, x, y);
@@ -9079,7 +9083,6 @@ function draw(t){
   if(SET.q!=='low')for(let i=0;i<4;i++){const cx=((t*.35+i*13)%(WW+16)-8)*TS,cy=(4+i*6.3)*TS;ctx.fillStyle=G.rain>0?'rgba(30,40,70,.1)':'rgba(40,70,40,.07)';ctx.fill(E(cx,cy,5*TS,2*TS));ctx.fill(E(cx+2.6*TS,cy-.6*TS,3.2*TS,1.5*TS))}
   // 밭
   const N=G.N;
-  {const gx=Math.round((FX+N/2)*16),y0=(FY+N)*16,y1=Math.round(15.3*16);ctx.fillStyle=seasK()==='wi'?'#C2BBB4':PAL.d4;ctx.fillRect((gx-8)*PXU,y0*PXU,16*PXU,(y1-y0)*PXU);ctx.fillStyle=seasK()==='wi'?'#D8D2CA':PAL.d5;ctx.fillRect((gx-5)*PXU,y0*PXU,10*PXU,(y1-y0)*PXU)}
   {const x0=FX*16-3,y0=FY*16-3,w=N*16+6;ctx.fillStyle=PAL.w1;ctx.fillRect(x0*PXU,y0*PXU,w*PXU,w*PXU);ctx.fillStyle=PAL.w3;ctx.fillRect((x0+1)*PXU,(y0+1)*PXU,(w-2)*PXU,(w-2)*PXU);ctx.fillStyle=PAL.d1;ctx.fillRect((x0+3)*PXU,(y0+3)*PXU,(w-6)*PXU,(w-6)*PXU)}
   for(let i=0;i<36;i++){if(!unlocked(i))continue;const g=G.tiles[i];pxSoil(FX+i%6,FY+Math.floor(i/6),g.c&&g.c.w>0)}
   // 울타리 뒤쪽
@@ -9149,7 +9152,7 @@ function draw(t){
 const rgbHex=s=>{const m=s.match(/\d+/g).map(Number);return'#'+m.map(v=>v.toString(16).padStart(2,'0')).join('')};
 function bubble(wx,wy,txt){const s=toScreen(wx,wy);if(s.x<-30||s.x>VW+30||s.y<-10||s.y>VH+40)return;ctx.font="700 12.5px Galmuri11,'Pretendard Variable',Pretendard,sans-serif";const w=ctx.measureText(txt).width+22;const x=Math.max(6+w/2,Math.min(VW-6-w/2,s.x));const p=RR(x-w/2,s.y-33,w,26,13);const tip=PP(`M ${s.x-6} ${s.y-8} L ${s.x} ${s.y-1} L ${s.x+6} ${s.y-8} Z`);
   ctx.save();ctx.shadowColor='rgba(20,24,50,.28)';ctx.shadowBlur=10;ctx.shadowOffsetY=3;ctx.fillStyle='#FFFFFF';ctx.fill(p);ctx.restore();ctx.fillStyle='#FFFFFF';ctx.fill(tip);ctx.fillStyle='#232742';ctx.textBaseline='middle';ctx.fillText(txt,x,s.y-19.5);ctx.textBaseline='alphabetic'}
-const LAMPS=[[15,16.3],[20.4,16],[24.7,13],[27.3,10.6],[33,12.95],[37,11.2],[40.4,13.25],[11.8,13.8]];
+const LAMPS=[[28.9,11.1],[38.9,11.1],[28.9,14.4],[38.9,14.4],[11.9,13.5],[21.6,19.9],[23.2,13.5],[14.9,21.5],[49.8,13.5],[23.2,27.2]];
 function drawTankLive(t){const x=P.TANK.x*TS,y=P.TANK.y*TS,sc=[0,1,1.15,1.3][tankLv()];ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);shadow(ctx,36,9);const OL='#5E3A1E';
   for(const s of[-1,1]){fs(ctx,RR(s*22-3,-70,6,70,2),'#C98E58',OL,2);}ctx.strokeStyle=OL;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-22,-30);ctx.lineTo(22,-50);ctx.moveTo(22,-30);ctx.lineTo(-22,-50);ctx.stroke();
   fs(ctx,RR(-30,-138,60,72,14),'#E8EEF5','#3B4560',3);ctx.save();ctx.clip(RR(-30,-138,60,72,14));ctx.fillStyle='rgba(0,0,0,.07)';ctx.fillRect(10,-140,22,80);ctx.restore();

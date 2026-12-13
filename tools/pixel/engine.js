@@ -122,9 +122,10 @@ function pxGround(sk) {
     const dp = dmin(GP, x, y);
     if (dp < .64) { const e = dp + (hash(px, py) - .5) * .05; B[o] = e < .36 ? dirt[3] : e < .52 ? dirt[2] : e < .6 ? dirt[1] : gr[0]; if (e < .52 && hash(px * 3, py * 7) < .012) { B[o] = dirt[0]; } }
     /* 돌 광장 */
-    const dv = dmin(GV, x, y), ds = dmin(GS2, x, y), pe = ((x - 29.7) / 2.6) ** 2 + ((y - 11.7) / 1.9) ** 2;
-    const inP = dv < .52 || ds < .35 || pe < 1, edgeP = !inP && (dv < .58 || ds < .41 || pe < 1.1);
-    if (inP) { const row = Math.floor(py / 5), off = (row & 1) * 4, col = Math.floor((px + off) / 8), lx = (px + off) % 8, ly = py % 5; const hv = hash(col, row); B[o] = lx === 0 || ly === 0 ? cob[0] : ly === 1 && lx < 6 ? cob[3] : ly === 4 ? cob[1] : hv < .5 ? cob[2] : cob[1]; if (win && ly > 0 && lx > 0 && hash(px, py) < .5) B[o] = C('#F2F6FA'); }
+    let inP = false, edgeP = false;
+    if (typeof PLAZAS !== 'undefined') { for (const q of PLAZAS) { if (q.r) { const d = Math.hypot(x - q.cx, (y - q.cy) * 1.25); if (d < q.r) inP = true; else if (d < q.r + .07) edgeP = true; } else { if (x > q.x0 && x < q.x1 && y > q.y0 && y < q.y1) { inP = true; q.rim = Math.min(x - q.x0, q.x1 - x, y - q.y0, q.y1 - y) < .32; const cx = (q.x0 + q.x1) / 2, cy = (q.y0 + q.y1) / 2 + .7, rr = Math.hypot(x - cx, (y - cy) * 1.4); q.ring = rr > 1.05 && rr < 1.35 ? 2 : 0; } else if (x > q.x0 - .07 && x < q.x1 + .07 && y > q.y0 - .07 && y < q.y1 + .1) edgeP = true; } } }
+    else { const dv = dmin(GV, x, y), ds = dmin(GS2, x, y), pe = ((x - 29.7) / 2.6) ** 2 + ((y - 11.7) / 1.9) ** 2; inP = dv < .52 || ds < .35 || pe < 1; edgeP = !inP && (dv < .58 || ds < .41 || pe < 1.1); }
+    if (inP) { const row = Math.floor(py / 5), off = (row & 1) * 4, col = Math.floor((px + off) / 8), lx = (px + off) % 8, ly = py % 5; const hv = hash(col, row); B[o] = lx === 0 || ly === 0 ? cob[0] : ly === 1 && lx < 6 ? cob[3] : ly === 4 ? cob[1] : hv < .5 ? cob[2] : cob[1]; const qq = typeof PLAZAS !== 'undefined' && PLAZAS.find(q => !q.r && x > q.x0 && x < q.x1 && y > q.y0 && y < q.y1); if (qq && (qq.rim || qq.ring)) { const ring = qq.ring === 2, cen = qq.ring === 1; B[o] = lx === 0 || ly === 0 ? cob[4] : ring || qq.rim ? (ly === 1 ? cob[2] : C('#978C78')) : B[o]; } if (win && ly > 0 && lx > 0 && hash(px, py) < .5) B[o] = C('#F2F6FA'); }
     else if (edgeP) B[o] = cob[4];
     /* 강 */
     const dr = dmin(GR, x, y);

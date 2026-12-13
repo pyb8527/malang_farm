@@ -23,7 +23,7 @@ rep("const blit=(s,x,y,sc=1)=>", "let blit=(s,x,y,sc=1)=>")
 ALL = ['art_nature.js', 'art_build.js', 'art_chars.js', 'art_crops.js', 'art_items.js']
 if os.environ.get('PXPACKS') is not None: ALL = [f for f in os.environ['PXPACKS'].split(',') if f]
 packs = [f for f in ALL if os.path.exists(os.path.join(PX, f))]
-code = rd(PX, 'px.js') + '\n' + '\n'.join(rd(PX, f) for f in packs) + '\n' + rd(PX, 'engine.js') + '\npxInstall();\n'
+code = rd(PX, 'px.js') + '\n' + '\n'.join(rd(PX, f) for f in packs) + '\n' + rd(PX, 'engine.js') + '\n' + ''.join(rd(PX, f) + '\n' for f in ['fx.js', 'scenes.js', 'layout.js'] if os.path.exists(os.path.join(PX, f))) + 'pxInstall();\n'
 code += "rebuildSprites=(o=>function(){o.apply(this,arguments);pxInstallSprites()})(rebuildSprites);\n"
 code += "makeThumbs=(o=>function(){o.apply(this,arguments);pxThumbs()})(makeThumbs);\n"
 code += "thumbOf=(o=>function(id){if(pxHas('item:'+id))return PXTH[id]||(PXTH[id]=pxThumb('item:'+id,80));return o(id)})(thumbOf);\n"
