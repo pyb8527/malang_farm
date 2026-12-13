@@ -2079,6 +2079,8 @@ kbd{border:2px solid #87503A;border-bottom-width:4px}
 .pi.cur{height:auto!important;min-width:0!important;margin-left:0!important;position:relative}
 .bcard.cur{color:var(--ink)!important;text-shadow:none!important;font-size:inherit!important}
 .bst.cur{height:auto!important;min-width:0!important;margin-left:0!important;padding:3px 7px!important;position:static!important;background:#FFF3D6!important;color:#B97A00!important;text-shadow:none!important;box-shadow:inset 0 0 0 2px #E8B04A!important;font-size:var(--s1)!important}
+/* 대화창: 초상화가 위쪽 항공우편 줄무늬 위로 */
+.dbox .dpic{position:relative;z-index:2}
 
 /* v8 여러 밭: 핫바 밭 버튼 · 밭 관리 창 */
 #hotbar .fslot{flex:none;margin-right:4px}
@@ -2302,7 +2304,7 @@ document.querySelectorAll('[data-i]').forEach(e=>e.outerHTML=ICON[e.dataset.i]);
 /* ===================================================================
    시스템: 설정 · 오디오 · 타이틀 · 업적 · 토스트 · 오프라인 보상
 =================================================================== */
-const VERSION='1.8.0';
+const VERSION='1.8.1';
 const SET=(()=>{const d={bgm:55,sfx:80,q:'high'};try{return Object.assign(d,JSON.parse(localStorage.getItem('mallang-settings')||'{}'))}catch(e){return d}})();
 const saveSet=()=>{try{localStorage.setItem('mallang-settings',JSON.stringify(SET))}catch(e){}};
 let PAUSED=true,TITLE=true,AWAY=null;
@@ -9071,12 +9073,24 @@ function pxEnd() {
     ctx.setTransform(m.a * k, m.b * k, m.c * k, m.d * k, (m.e - 1) * k + PXDX, (m.f - 1) * k + PXDY);
     const mm = /(\d+(?:\.\d+)?)px/.exec(font), fsz = mm ? +mm[1] : 12;
     const css = fsz * Math.hypot(m.a, m.b) * k / DPR, min = innerWidth < 700 ? 11 : 10.5;
-    const f = css < min && !mw ? min / css : 1;
+    const f = css < min ? min / css : 1;
     const bold = /bold|[6-9]00/.test(font) ? 'bold ' : '';
     ctx.font = `${bold}${fsz}px ${PXFONT}`; ctx.textAlign = align; ctx.textBaseline = base; ctx.globalAlpha = alpha;
     ctx.save(); ctx.translate(x, y); ctx.scale(f, f);
+    if (mw && !stroke) {
+      /* 이름판 글자: 읽을 수 있는 크기로 쓰고, 판보다 길면 판을 글자 폭만큼 넓혀 그림 */
+      const tw = ctx.measureText(txt).width;
+      if (tw * f > mw + 1) {
+        const w = Math.ceil(tw + 4), h = Math.ceil(fsz + 3), x0 = align === 'center' ? -w / 2 : align === 'right' ? -w : 0, y0 = -h / 2;
+        ctx.fillStyle = '#3B2318'; ctx.fillRect(x0 - 1, y0 - 1, w + 2, h + 2);
+        ctx.fillStyle = '#C98F55'; ctx.fillRect(x0, y0, w, h);
+        ctx.fillStyle = '#E2B47A'; ctx.fillRect(x0, y0, w, 1);
+        ctx.fillStyle = '#9C6A3A'; ctx.fillRect(x0, y0 + h - 1, w, 1);
+      }
+      ctx.fillStyle = fill; ctx.fillText(txt, 0, 0); ctx.restore(); continue;
+    }
     if (stroke) { ctx.strokeStyle = ss; ctx.lineWidth = sw; ctx.lineJoin = 'round'; ctx.strokeText(txt, 0, 0); }
-    else { ctx.fillStyle = fill; if (mw) ctx.fillText(txt, 0, 0, mw / f); else ctx.fillText(txt, 0, 0); }
+    else { ctx.fillStyle = fill; ctx.fillText(txt, 0, 0); }
     ctx.restore();
   }
   ctx.globalAlpha = 1; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = true;

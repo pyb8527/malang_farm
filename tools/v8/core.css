@@ -3,3 +3,5 @@
 .pi.cur{height:auto!important;min-width:0!important;margin-left:0!important;position:relative}
 .bcard.cur{color:var(--ink)!important;text-shadow:none!important;font-size:inherit!important}
 .bst.cur{height:auto!important;min-width:0!important;margin-left:0!important;padding:3px 7px!important;position:static!important;background:#FFF3D6!important;color:#B97A00!important;text-shadow:none!important;box-shadow:inset 0 0 0 2px #E8B04A!important;font-size:var(--s1)!important}
+/* 대화창: 초상화가 위쪽 항공우편 줄무늬 위로 */
+.dbox .dpic{position:relative;z-index:2}

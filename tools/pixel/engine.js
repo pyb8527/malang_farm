@@ -40,12 +40,24 @@ function pxEnd() {
     ctx.setTransform(m.a * k, m.b * k, m.c * k, m.d * k, (m.e - 1) * k + PXDX, (m.f - 1) * k + PXDY);
     const mm = /(\d+(?:\.\d+)?)px/.exec(font), fsz = mm ? +mm[1] : 12;
     const css = fsz * Math.hypot(m.a, m.b) * k / DPR, min = innerWidth < 700 ? 11 : 10.5;
-    const f = css < min && !mw ? min / css : 1;
+    const f = css < min ? min / css : 1;
     const bold = /bold|[6-9]00/.test(font) ? 'bold ' : '';
     ctx.font = `${bold}${fsz}px ${PXFONT}`; ctx.textAlign = align; ctx.textBaseline = base; ctx.globalAlpha = alpha;
     ctx.save(); ctx.translate(x, y); ctx.scale(f, f);
+    if (mw && !stroke) {
+      /* 이름판 글자: 읽을 수 있는 크기로 쓰고, 판보다 길면 판을 글자 폭만큼 넓혀 그림 */
+      const tw = ctx.measureText(txt).width;
+      if (tw * f > mw + 1) {
+        const w = Math.ceil(tw + 4), h = Math.ceil(fsz + 3), x0 = align === 'center' ? -w / 2 : align === 'right' ? -w : 0, y0 = -h / 2;
+        ctx.fillStyle = '#3B2318'; ctx.fillRect(x0 - 1, y0 - 1, w + 2, h + 2);
+        ctx.fillStyle = '#C98F55'; ctx.fillRect(x0, y0, w, h);
+        ctx.fillStyle = '#E2B47A'; ctx.fillRect(x0, y0, w, 1);
+        ctx.fillStyle = '#9C6A3A'; ctx.fillRect(x0, y0 + h - 1, w, 1);
+      }
+      ctx.fillStyle = fill; ctx.fillText(txt, 0, 0); ctx.restore(); continue;
+    }
     if (stroke) { ctx.strokeStyle = ss; ctx.lineWidth = sw; ctx.lineJoin = 'round'; ctx.strokeText(txt, 0, 0); }
-    else { ctx.fillStyle = fill; if (mw) ctx.fillText(txt, 0, 0, mw / f); else ctx.fillText(txt, 0, 0); }
+    else { ctx.fillStyle = fill; ctx.fillText(txt, 0, 0); }
     ctx.restore();
   }
   ctx.globalAlpha = 1; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = true;

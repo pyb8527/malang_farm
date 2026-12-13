@@ -1,7 +1,7 @@
 /* ===================================================================
    시스템: 설정 · 오디오 · 타이틀 · 업적 · 토스트 · 오프라인 보상
 =================================================================== */
-const VERSION='1.8.0';
+const VERSION='1.8.1';
 const SET=(()=>{const d={bgm:55,sfx:80,q:'high'};try{return Object.assign(d,JSON.parse(localStorage.getItem('mallang-settings')||'{}'))}catch(e){return d}})();
 const saveSet=()=>{try{localStorage.setItem('mallang-settings',JSON.stringify(SET))}catch(e){}};
 let PAUSED=true,TITLE=true,AWAY=null;
