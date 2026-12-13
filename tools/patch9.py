@@ -65,6 +65,21 @@ rep("function idleNear(W,c){", """function hotFade(){const h=document.getElement
 function idleNear(W,c){""")
 rep("renderQuests();renderParty();renderHotbar()}", "renderQuests();renderParty();renderHotbar();hotFade()}")
 
+# ---------- 6) 간판 글씨: 화면에서 너무 작으면(폰 · 축소) 간판을 키워 다시 그림 ----------
+# 스프라이트를 만들 때 woodSign 위치를 기록해 두고, 그릴 때 화면상 글자 크기가 SIGN_MIN보다 작으면 같은 자리에 크게 덧그린다.
+rep("ay+=pd;const c=document.createElement('canvas');", "ay+=pd;const SR0=SPREC;SPREC=[];const c=document.createElement('canvas');")
+rep("g.translate(ax,ay);fn(g);return{c,w,h,ax,ay}}", "g.translate(ax,ay);let sg;try{fn(g)}finally{sg=SPREC;SPREC=SR0}return{c,w,h,ax,ay,signs:sg.length?sg.map(q=>({...q,x:q.x-ax,y:q.y-ay})):null}}")
+rep("const blit=(s,x,y,sc=1)=>ctx.drawImage(s.c,x-s.ax*sc,y-s.ay*sc,s.w*sc,s.h*sc);",
+    "const blit=(s,x,y,sc=1)=>{ctx.drawImage(s.c,x-s.ax*sc,y-s.ay*sc,s.w*sc,s.h*sc);if(s.signs)signOver(ctx,s,x,y,sc)};")
+rep("function blit2(g,s,x,y){g.drawImage(s.c,x-s.ax,y-s.ay,s.w,s.h)}", "function blit2(g,s,x,y){g.drawImage(s.c,x-s.ax,y-s.ay,s.w,s.h);if(s.signs&&g===ctx)signOver(g,s,x,y,1)}")
+rep("function woodSign(g,cx,cy,txt,o={}){", """let SPREC=null;const SIGN_MIN=()=>innerWidth<700?12.5:11;
+function signK(g,fs){const m=g.getTransform(),px=fs*Math.hypot(m.a,m.b)/(DPR||1);return px<SIGN_MIN()?Math.min(2.6,SIGN_MIN()/px):1}
+function signOver(g,s,x,y,sc){for(const q of s.signs){g.save();g.translate(x+q.x*sc,y+q.y*sc);g.scale(sc*q.s,sc*q.s);const k=signK(g,q.o.fs||13);if(k>1.02){g.scale(k,k);woodSign0(g,0,0,q.txt,q.o)}g.restore()}}
+function woodSign(g,cx,cy,txt,o={}){if(SPREC){const m=g.getTransform();SPREC.push({x:(m.a*cx+m.c*cy+m.e)/SS,y:(m.b*cx+m.d*cy+m.f)/SS,s:Math.hypot(m.a,m.b)/SS,txt,o})}
+  else if(g===ctx){const k=signK(g,o.fs||13);if(k>1.02){g.save();g.translate(cx,cy);g.scale(k,k);woodSign0(g,0,0,txt,o);g.restore();return}}
+  woodSign0(g,cx,cy,txt,o)}
+function woodSign0(g,cx,cy,txt,o={}){""")
+
 # ---------- CSS ----------
 import os
 k = s.rindex('</style>')
