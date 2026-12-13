@@ -1,0 +1,72 @@
+/* ===== x_sys: 세이브 백업 · 글자 크기 · 더보기 · 안내 ===== */
+
+/* ---------- 글자·버튼 크기 (body.xzon, 값은 JS가 화면 폭에 맞춰 상한) ---------- */
+body.xzon :is(#tl,#tr,#party,#quests,#guide,#hotbar,#menu,#xsmore,#xspop,#toasts,#banner,#decobar,#pausebadge,#photobar){zoom:var(--xzh,1)}
+body.xzon :is(#modal .win,#ask .abox,#uihelp .uihb,#dlg,#xslp){zoom:var(--xzm,1)}
+
+/* ---------- 설정: 저장 ---------- */
+.xs-save{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.xs-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.xs-warn{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;background:#FFF1A8;color:#87503A;font-size:var(--s3);font-family:var(--f3)!important;line-height:1.45;word-break:keep-all;box-shadow:inset 2px 2px 0 0 #FAD867,var(--ringw)}
+.xs-warn .li{flex:none;width:16px;height:16px;margin-top:1px;color:#D9533F}
+.xs-warn small{display:block;margin-top:2px;color:#A36F48;font-size:var(--s2);font-family:var(--f2)!important}
+.xs-save .sec{margin-top:4px}
+.xs-snaps{display:flex;flex-direction:column;gap:6px}
+.xs-snap{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 8px;background:#FFF9EC;box-shadow:var(--ringw)}
+.xs-si{flex:none;width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:#E2BC82;color:#3D2326;box-shadow:inset 2px 2px 0 0 #F3DCA8,inset -2px -2px 0 0 #C6955E}
+.xs-si .li{width:15px;height:15px}
+.xs-st{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.xs-st b{font-weight:normal;color:#3D2326;font-size:var(--s4);font-family:var(--f4)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xs-st small{color:#A36F48;font-size:var(--s2);font-family:var(--f2)!important}
+.xs-empty{padding:8px 10px;color:#A36F48;font-size:var(--s2);font-family:var(--f2)!important;line-height:1.5;background:#FFF9EC;box-shadow:var(--ringw);word-break:keep-all}
+.xs-btns{display:flex;gap:6px;flex:none}
+.xs-errnote{margin:4px 0 2px;color:#A36F48;font-size:var(--s2);font-family:var(--f2)!important;line-height:1.5;word-break:keep-all}
+.set .xs-lrow .seg button{white-space:nowrap}
+.xs-btns .btn[disabled]{opacity:.45;pointer-events:none}
+
+/* ---------- 도움말 모음 ---------- */
+.xs-help{display:flex;flex-direction:column;gap:8px}
+.xs-help .sec{margin-top:6px}
+.xs-hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.xs-hc{position:relative;display:flex;align-items:center;gap:8px;min-height:52px;padding:7px 8px;text-align:left;cursor:pointer;border:0;background:#FFF9EC;color:#3D2326;box-shadow:var(--ringw)}
+.xs-hc:active{transform:translateY(1px);background:#FFF4D9}
+.xs-hi{flex:none;width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:#F2B33D;color:#3D2326;box-shadow:inset 2px 2px 0 0 #FAD867,inset -2px -2px 0 0 #D9862C,var(--ring)}
+.xs-hi .li{width:18px;height:18px}
+.xs-ht{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.xs-ht b{font-weight:normal;font-size:var(--s4);font-family:var(--f4)!important;line-height:1.2}
+.xs-ht small{color:#A36F48;font-size:var(--s2);font-family:var(--f2)!important;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xs-new{position:absolute;right:-4px;top:-6px;padding:1px 4px;background:#D9533F;color:#FFF4D9;font-style:normal;font-size:var(--s1);font-family:var(--f1)!important;box-shadow:var(--ring)}
+.xs-keys{padding:8px 10px;color:#6B4A36;font-size:var(--s2);font-family:var(--f2)!important;line-height:1.6;background:#FFF9EC;box-shadow:var(--ringw);word-break:keep-all}
+.xs-keys b{font-weight:normal;color:#C2477A}
+#uihelp.xstip .uihs.xsl li{align-items:center}
+#uihelp.xstip .uihs.xsl p{margin:0;font-size:var(--s3);font-family:var(--f3)!important}
+
+/* ---------- 길게 눌러 설명 ---------- */
+#xslp{position:fixed;z-index:95;max-width:70vw;padding:6px 10px;background:#3D2326;color:#FFF4D9;font-size:var(--s3);font-family:var(--f3)!important;line-height:1.35;pointer-events:none;box-shadow:var(--ring),0 3px 0 0 #2B1D24;animation:uihf .12s ease-out;word-break:keep-all}
+
+/* ---------- 더보기 (휴대폰 세로 화면만) ---------- */
+#xsmore,#xspop{display:none}
+@media (max-width:720px){
+  body.xsm #hotbar{max-width:calc(100vw / var(--xzh,1) - 76px)}
+  #xsmore{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;right:8px;bottom:calc(84px + env(safe-area-inset-bottom));width:52px;height:60px;padding:0;border:0;cursor:pointer;color:#FFF4D9;background:#5E3530;box-shadow:inset 0 2px 0 0 #87503A,inset 0 -2px 0 0 #3D2326,var(--ring),0 4px 0 0 #2B1D24}
+  #xsmore .li{width:22px;height:22px}
+  #xsmore em{font-style:normal;font-size:var(--s2);font-family:var(--f2)!important;line-height:1}
+  #xsmore:active,#xsmore.on{background:#87503A;transform:translateY(1px)}
+  #xspop{display:flex;flex-direction:column;gap:6px;right:8px;bottom:calc(84px + 60px + 12px + env(safe-area-inset-bottom));z-index:22;padding:8px;background:#FFF4D9;box-shadow:inset 2px 2px 0 0 #FFF9EC,inset -2px -2px 0 0 #E2BC82,var(--ring),0 4px 0 0 #2B1D24;animation:uihp .16s cubic-bezier(.2,1.3,.4,1)}
+  #xspop button{display:flex;align-items:center;gap:10px;min-width:132px;height:46px;padding:0 12px 0 6px;border:0;cursor:pointer;text-align:left;color:#3D2326;background:#FFF9EC;font-size:var(--s4);font-family:var(--f4)!important;box-shadow:var(--ringw)}
+  #xspop button:active{background:#F3DCA8}
+  #xspop button .li{flex:none;width:34px;height:34px;padding:7px;background:#F2B33D;color:#3D2326;box-shadow:inset 2px 2px 0 0 #FAD867,inset -2px -2px 0 0 #D9862C,var(--ring)}
+  body.xsdeco #xsmore,body.xsdeco #xspop,body.photo #xsmore,body.photo #xspop{display:none!important}
+}
+.set .xs-lrow.xs-wide{flex-wrap:wrap;row-gap:8px}
+.set .xs-lrow.xs-wide .seg{flex:1 1 220px;display:flex}
+.set .xs-lrow.xs-wide .seg button{flex:1}
+/* 창 높이: vh 기준 길이는 zoom 만큼 커지므로 나눠서 화면 안에 */
+body.xzon .win{max-height:min(calc(92vh / var(--xzm,1)),760px)}
+body.xzon #modal.wide .win{height:min(700px,calc(94vh / var(--xzm,1)))}
+@media (max-width:900px){body.xzon #modal.wide .win{height:100%}}
+@media (max-width:720px){body.xzon #modal .win,body.xzon #modal.wide .win{max-height:100%;height:100%}}
+@media (max-height:560px) and (min-width:721px){body.xzon #modal .win,body.xzon #modal.wide .win{height:calc((100vh - 12px) / var(--xzm,1))!important}}
+#uihelp .uihb{max-height:calc((100vh - 32px) / var(--xzm,1))}
+/* 데스크톱 위 가운데 안내줄은 재화 줄과 겹치지 않게 그대로 */
+@media (min-width:721px){body.xzon #guide{zoom:1}}

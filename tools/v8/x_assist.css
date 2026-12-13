@@ -1,0 +1,33 @@
+/* ===== x_assist: 미니게임 접근성 ===== */
+/* 낚시 창 도우미 칩 */
+.axchip{position:absolute;left:6px;bottom:6px;display:inline-flex;align-items:center;gap:4px;padding:4px 9px;margin:0;border:0;cursor:pointer;white-space:nowrap;
+  font-size:var(--s3);font-family:var(--f3)!important;color:#87503A;background:#E2BC82;box-shadow:inset 2px 2px 0 0 #C6955E,var(--ringw)}
+.axchip .li{width:15px;height:15px}
+.fstage:has(#fishres.on) .axchip{visibility:hidden}
+.axchip.on{color:#1F4A2E;background:#9FD88A;box-shadow:inset -2px -2px 0 0 #6DAE5C,inset 2px 2px 0 0 #C8F0B8,var(--ringw)}
+.axtag{display:inline-block;padding:0 5px;margin-left:2px;font-size:var(--s2);font-family:var(--f2)!important;color:#1F4A2E;background:#C8F0B8;vertical-align:1px}
+/* 우편 분류 시작·결과 카드 난이도 */
+.axdif{width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 6px 6px;background:rgba(226,188,130,.28);border:2px dashed #E2BC82}
+.axhd{display:flex;align-items:center;gap:8px;font-size:var(--s3);font-family:var(--f3)!important;color:var(--ink2)}
+.axhd b{display:inline-flex;align-items:center;gap:4px;font-weight:normal}.axhd .li{width:16px;height:16px}
+.axcur{padding:1px 8px;color:#fff;font-size:var(--s3);font-family:var(--f3)!important}
+.axcur.l0{background:#2E8A7C}.axcur.l1{background:#D9862C}.axcur.l2{background:#D9533F}
+.axseg{display:flex}
+.axdif .axseg{width:100%;max-width:300px}
+.axseg button{flex:1;min-width:0;padding:6px 8px;min-height:34px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.axd{font-size:var(--s2);font-family:var(--f2)!important;color:var(--ink2);line-height:1.4;text-align:center}
+/* 곤충 채집 창 난이도 줄 */
+.axrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px;font-size:var(--s3);font-family:var(--f3)!important;color:var(--ink2)}
+.axrow>b{display:inline-flex;align-items:center;gap:4px;font-weight:normal}.axrow .li{width:16px;height:16px}
+.axrow .axseg{flex:0 1 260px}
+.axrow .axd{flex:1 1 100%;text-align:left}
+/* 설정 */
+#axset .axseg{flex:0 0 auto}
+#axset .axseg button{flex:0 0 auto}
+#axset .lrow.axoff{opacity:.55}
+.axnote{display:block;padding:4px 2px 8px;font-size:var(--s2);font-family:var(--f2)!important;color:var(--ink3,#8a6a5a);line-height:1.45;border-bottom:2px dashed #E2BC82}
+#axset .lrow:has(+ .axnote){border-bottom:0;padding-bottom:4px}
+@media (max-width:430px){
+  .axchip{padding:3px 7px;left:4px;bottom:4px}
+  #axset .lrow{flex-wrap:wrap;gap:6px}
+}

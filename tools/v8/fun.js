@@ -48,6 +48,7 @@
     return F;
   }
   const MS_FREE = 3;
+  const DIF = k => (window.ASSIST && ASSIST.dif(k)) || { t: 1, fall: 1, gap: 1, nb: 3, nb4: 12, pts: 1, tol: 1, per: 1, xp: 1 };
   const msLeft = () => Math.max(0, MS_FREE - fSt().ms.n);
 
   /* ===================================================================
@@ -73,6 +74,7 @@
     if (MS.ph === 'end') msNew();
     const F = fSt();
     MS.rewarded = F.ms.n < MS_FREE;
+    MS.dif = DIF('ms'); MS.T0 = MS_T * MS.dif.t; MS.tLeft = MS.T0; MS.nb = MS.dif.nb;
     MS.ph = 'count'; MS.cd = 2.6; msOv('');
     beep(523, .09, 'square', .03);
   }
@@ -82,7 +84,7 @@
     const nb = MS.nb; let c = Math.floor(Math.random() * nb);
     /* 같은 색 세 번 연속은 피함 */
     const L = MS.L.filter(l => !l.sent); if (L.length >= 2 && L[L.length - 1].c === c && L[L.length - 2].c === c) c = (c + 1) % nb;
-    const e = MS.t, dur = Math.max(2.3, 4.4 - e * .06);
+    const e = MS.t, dur = Math.max(2.3, 4.4 - e * .06) * (MS.dif ? MS.dif.fall : 1);
     MS.L.push({ c: goldOK ? 4 : c, y: 0, dur, sw: Math.random() * 6, sent: false });
     if (goldOK) MS.gold++;
   }
@@ -98,7 +100,7 @@
     const bf = MS.boxFx[b];
     if (good) {
       MS.combo++; MS.ok++; MS.got[b]++; MS.maxc = Math.max(MS.maxc, MS.combo);
-      const m = msMult(MS.combo - 1), base = l.c === 4 ? 30 : 10, pts = base * m;
+      const m = msMult(MS.combo - 1), base = l.c === 4 ? 30 : 10, pts = Math.round(base * m * (MS.dif ? MS.dif.pts : 1));
       MS.score += pts; cntAdd('mailsorted');
       if (l.c === 4) { MS.tLeft += 2; MS.pops.push({ txt: '+2초', x: .5, y: .32, t: 0, c: '#FFE070', big: 1 }); }
       MS.pops.push({ txt: '+' + pts, b, t: 0, c: m >= 4 ? '#FFE070' : '#FFFFFF' });
@@ -137,10 +139,10 @@
     }
     if (MS.ph !== 'play') return;
     MS.t += dt; MS.tLeft -= dt;
-    if (MS.nb === 3 && MS.t >= 12) { MS.nb = 4; MS.pops.push({ txt: '우편함이 하나 더!', x: .5, y: .38, t: 0, c: '#9FE8FF', big: 1 }); beep(784, .12, 'triangle', .04); setTimeout(() => beep(1047, .14, 'triangle', .04), 90); }
+    if (MS.nb === 3 && MS.t >= (MS.dif ? MS.dif.nb4 : 12)) { MS.nb = 4; MS.pops.push({ txt: '우편함이 하나 더!', x: .5, y: .38, t: 0, c: '#9FE8FF', big: 1 }); beep(784, .12, 'triangle', .04); setTimeout(() => beep(1047, .14, 'triangle', .04), 90); }
     const sec = Math.ceil(MS.tLeft); if (sec <= 5 && sec < MS.last5 && sec > 0) { MS.last5 = sec; beep(1400, .05, 'square', .025); }
     MS.spawn -= dt;
-    if (MS.spawn <= 0) { msSpawn(); MS.spawn = Math.max(.56, 1.2 - MS.t * .02) * (MS.L.filter(l => !l.sent).length >= 5 ? 1.4 : 1); }
+    if (MS.spawn <= 0) { msSpawn(); MS.spawn = Math.max(.56, 1.2 - MS.t * .02) * (MS.L.filter(l => !l.sent).length >= 5 ? 1.4 : 1) * (MS.dif ? MS.dif.gap : 1); }
     for (const l of MS.L) {
       if (l.sent) continue; l.y += dt / l.dur;
       if (l.y >= 1) {
@@ -244,7 +246,7 @@
       const f = MS.boxFx[i], x = bx[i] + (f.s > 0 ? Math.round(Math.sin(t * 60) * 1.5) : 0), hop = f.b > 0 ? -Math.round(Math.sin(f.b / .35 * Math.PI) * 3) : 0;
       const w = MS.who[i], pn = w && pxHas('ppl:' + w + ':icon') ? 'ppl:' + w + ':icon' : null;
       if (pn) spr(g, pn, x + 9, boxY - 30 + hop);
-      if (MS.ph === 'play' && i === 3 && MS.t < 13.5) g.globalAlpha = Math.min(1, Math.max(0, (MS.t - 12) / 1.2));
+      { const n4 = MS.dif ? MS.dif.nb4 : 12; if (MS.ph === 'play' && i === 3 && MS.t < n4 + 1.5) g.globalAlpha = Math.min(1, Math.max(0, (MS.t - n4) / 1.2)); }
       spr(g, 'mg:box:' + i + ':' + (f.f > 0 ? 1 : 0), x, boxY - (f.b > 0 ? Math.round(Math.sin(f.b / .35 * Math.PI) * 1) : 0));
       g.globalAlpha = 1;
     }
@@ -272,7 +274,7 @@
     for (const p of MS.parts) R(g, p.x, p.y, 1, 1, p.c);
     /* 시간 막대 */
     if (MS.ph !== 'intro') {
-      const fr = Math.max(0, Math.min(1, MS.tLeft / MS_T)), bw = u - 4;
+      const fr = Math.max(0, Math.min(1, MS.tLeft / (MS.T0 || MS_T))), bw = u - 4;
       R(g, 1, v - 4 + 0, u - 2, 4, 'o'); R(g, 2, v - 3, bw, 2, 'w0');
       const col = fr > .5 ? 'g4' : fr > .2 ? 'y3' : (Math.sin(t * 14) > 0 ? 'r3' : 'r4');
       R(g, 2, v - 3, Math.round(bw * Math.min(1, fr)), 2, col); R(g, 2, v - 3, Math.round(bw * Math.min(1, fr)), 1, fr > .5 ? 'g5' : fr > .2 ? 'y4' : 'r4');
@@ -367,6 +369,7 @@
         <div class="row"><button class="btn gray" id="msx">${I('x')}닫기</button><button class="btn gold" id="msgo">${I('rotate-ccw')}다시 하기</button></div></div>`;
     }
     o.className = 'on';
+    if (window.ASSIST) ASSIST.ov('ms', o, kind);
     const go = $$('msgo'); if (go) go.onclick = () => msStart();
     const x = $$('msx'); if (x) x.onclick = () => closeModal();
   }
@@ -487,14 +490,15 @@
   /* ---- 잡기 화면: 줄어드는 고리가 목표 고리에 겹칠 때 ---- */
   let BC = null, bcLoopOn = false;
   const BC_P = [0, 1.45, 1.12, .9], BC_TOL = [0, 3.4, 2.6, 2];
-  function bcOpen(id) { BC = { id, ph: 'aim', t: 0, rt: 0, tries: 2, sw: 0, res: null, dx: 0, dy: 0, flee: 0, msg: '' }; openModal('bugcatch'); }
+  function bcOpen(id) { BC = { id, ph: 'aim', t: 0, rt: 0, tries: 2, sw: 0, res: null, dx: 0, dy: 0, flee: 0, msg: '', dif: DIF('bug') }; openModal('bugcatch'); }
   const BC_TR = 21;
-  function bcRadius() { const b = BB2[BC.id], P = BC_P[b.r], q = (BC.rt % P) / P; return 54 - q * 46; }
+  const bcTol = b => BC_TOL[b.r] * (BC.dif ? BC.dif.tol : 1);
+  function bcRadius() { const b = BB2[BC.id], P = BC_P[b.r] * (BC.dif ? BC.dif.per : 1), q = (BC.rt % P) / P; return 54 - q * 46; }
   function bcAct() {
     if (!BC) return;
     if (BC.ph === 'got' || BC.ph === 'flee') { closeModal(); return; }
     if (BC.ph !== 'aim') return;
-    const b = BB2[BC.id], r = bcRadius(), d = Math.abs(r - BC_TR), ok = d <= BC_TOL[b.r];
+    const b = BB2[BC.id], r = bcRadius(), d = Math.abs(r - BC_TR), ok = d <= bcTol(b);
     BC.ph = 'swing'; BC.sw = 0; BC.hit = ok; BC.perfect = d <= 1; BC.rFrozen = r;
     beep(420, .08, 'triangle', .03, 900);
   }
@@ -502,7 +506,7 @@
     const b = BB2[BC.id];
     if (BC.hit) {
       BC.ph = 'got'; const st = bugSt(b.id), isNew = !st.c; st.c++; st.h++; cntAdd('bugs');
-      const xp = Math.max(1, Math.round(need(G.lv) * .015 * b.r)); addXP(xp);
+      const xp = Math.max(1, Math.round(need(G.lv) * .015 * b.r * (BC.dif ? BC.dif.xp : 1))); addXP(xp);
       BC.res = { isNew, xp }; b.r >= 3 ? sfx('ssr') : sfx('ach'); bump(); save(); bcUI();
     } else {
       BC.tries--; beep(240, .14, 'sawtooth', .03, 140);
@@ -557,7 +561,7 @@
     spr(g, 'bug:' + b.id + ':' + fr, bx, by, 1, 2);
     /* 고리 */
     if (BC.ph === 'aim' || BC.ph === 'swing') {
-      const tr = BC_TR, tol = BC_TOL[b.r];
+      const tr = BC_TR, tol = bcTol(b);
       ring(g, bx, by, tr + tol, 'W'); ring(g, bx, by, tr - tol, 'W');
       ring(g, bx, by, tr, Math.sin(t * 6) > 0 ? 'y5' : 'y4');
       const r = BC.ph === 'swing' ? BC.rFrozen : bcRadius(), near = Math.abs(r - tr) <= tol;

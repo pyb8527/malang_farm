@@ -1,0 +1,204 @@
+/* x_meta: 천장 진행도 · 부품 교환소 · 축제 변주 · 농장 완성도 · 주민 선물 · 생일 */
+
+/* ---------- #13 천장 진행도 ---------- */
+.xpity{display:flex;flex-direction:column;gap:6px;padding:8px 10px;background:#2A2048;box-shadow:var(--ring),0 3px 0 0 #2B1D24;color:#FFF9EC;position:relative}
+.xpity .xpt{display:flex;align-items:baseline;gap:8px;line-height:1.1}
+.xpity .xpk{display:inline-flex;align-items:center;gap:5px;font-size:var(--s3);font-family:var(--f3)!important;color:#E2D8FF}
+.xpity .xpk .li{width:15px;height:15px;color:#FAD867;align-self:center}
+.xpity .xpt b{font-size:var(--s6);font-family:var(--f6)!important;font-weight:normal;color:#FAD867;text-shadow:0 2px 0 #6E3A1E}
+.xpity .xpt .sp{flex:1}
+.xpity .xpt small{font-size:var(--s2);font-family:var(--f2)!important;color:#BBA6EE}
+.xpbar{display:grid;grid-template-columns:repeat(20,1fr);gap:2px;height:14px;padding:2px;background:#45303A;box-shadow:var(--ring)}
+.xpbar i{display:block;background:#463774;box-shadow:inset 0 2px 0 0 #2A2048}
+.xpbar i.on{background:#F2B33D;box-shadow:inset 0 2px 0 0 #FFF1A8,inset 0 -2px 0 0 #D9862C}
+.xpbar i.end{background:#C25A88;box-shadow:inset 0 2px 0 0 #EB86AA}
+.xpbar i.end.on{background:#FFF1A8}
+.xpity.near{background:#463774}
+.xpity.near .xpbar i.on{animation:xpblink 1.2s steps(2) infinite}
+@keyframes xpblink{50%{background:#FAD867}}
+.xpnear{position:absolute;right:8px;top:-11px;display:inline-flex;align-items:center;gap:3px;padding:2px 7px;background:#D9533F;color:#FFF9EC;box-shadow:var(--ring);font-size:var(--s2);font-family:var(--f2)!important}
+.xpnear .li{width:12px;height:12px}
+/* 데스크톱: 배너 아래 기존 자리를 크게 · 모바일: 탭 바로 아래 줄(스크롤해도 보임) */
+.xpity.top{display:none}
+.pityw.xpw{min-width:300px}
+.pityw.xpw .xpity{margin-bottom:8px}
+@media (max-width:900px){
+  .xpity.top{display:flex;position:sticky;top:0;z-index:5;margin:0 2px;border-top:2px solid #2B1D24;box-shadow:-2px 0 0 0 #2B1D24,2px 0 0 0 #2B1D24,0 2px 0 0 #2B1D24,0 5px 0 0 #2B1D24}
+  .xpity.top .xpnear{top:-9px}
+  .gw.xgw{grid-template-rows:auto auto 1fr}
+  .pityw.xpw .xpity{display:none}
+  .pityw.xpw{min-width:0}
+}
+
+/* ---------- #14 부품 교환소 ---------- */
+.gnav .gb-ex{background:linear-gradient(135deg,#D9862C,#AE3436);display:flex;flex-direction:column;justify-content:center}
+.gnav .gb-ex .xgi{position:absolute;right:6px;bottom:4px;opacity:.9}
+.gnav .gb-ex .xgi svg,.gnav .gb-ex .xgi img{width:52px;height:52px}
+.gnav .gb-ex small{display:inline-flex;align-items:center;gap:3px}
+.gnav .gb-ex small svg,.gnav .gb-ex small img{width:13px;height:13px}
+@media (max-width:900px){
+  .gnav .gb-ex{padding:8px 8px!important}
+  .gnav .gb-ex .xgi svg,.gnav .gb-ex .xgi img{width:34px;height:34px}
+}
+/* 좁은 폰: 탭 3개 → 그림 위 · 이름 아래 (글자와 그림이 겹치지 않게) */
+@media (max-width:520px){
+  .gnav button{height:78px!important;padding:6px 4px 7px!important;align-items:center!important;justify-content:flex-end!important;text-align:center!important;gap:1px}
+  .gnav button img{position:absolute!important;left:50%!important;right:auto!important;top:5px!important;bottom:auto!important;transform:translateX(-50%);height:38px!important;width:auto!important}
+  .gnav button small{display:none!important}
+  .gnav .gb-ex .xgi{left:50%;right:auto;top:6px;bottom:auto;transform:translateX(-50%)}
+  .gnav .gb-ex .xgi svg,.gnav .gb-ex .xgi img{width:34px;height:34px}
+  .gnav .gb-ex small{display:none!important}
+}
+.xex{display:flex;flex-direction:column;gap:10px;min-height:0;padding:12px;background:#2A2048;box-shadow:var(--ring);color:#FFF9EC}
+.xexh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.xexg{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;background:#463774;box-shadow:var(--ring);font-size:var(--s3);font-family:var(--f3)!important}
+.xexg svg,.xexg img{width:18px;height:18px}
+.xexg b{font-size:var(--s5);font-family:var(--f5)!important;font-weight:normal;color:#FAD867;margin-left:4px}
+.xexs{margin-left:auto}
+.xexn{display:flex;align-items:center;gap:7px;padding:7px 10px;background:rgba(255,255,255,.07);font-size:var(--s3);font-family:var(--f3)!important;color:#E2D8FF;line-height:1.45}
+.xexn .li{width:16px;height:16px;flex:none;color:#FAD867}
+.xexn b{font-weight:normal;color:#FAD867}
+.xexn.used{background:#5C2340;color:#FFE0E8}
+.xexl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;overflow:auto;min-height:0;padding:2px}
+.xrow{display:flex;align-items:center;gap:9px;padding:6px 8px 6px 6px;background:#463774;box-shadow:var(--ring);min-width:0}
+.xrow.new{background:#544287}
+.xrow.rSSR{box-shadow:var(--ring),inset 3px 0 0 0 #F2B33D}
+.xrow.rSR{box-shadow:var(--ring),inset 3px 0 0 0 #9079CF}
+.xth{width:46px;height:46px;flex:none;display:flex;align-items:center;justify-content:center;box-shadow:var(--ring);overflow:hidden}
+.xth img{width:46px;height:46px;object-fit:contain;image-rendering:pixelated}
+.xth.eq{background:#E2D8FF}
+.xinf{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.xinf b{display:flex;align-items:center;gap:5px;font-weight:normal;font-size:var(--s4);font-family:var(--f4)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xinf b .rar{position:static!important;flex:none;margin:0!important;inset:auto!important}
+.xinf small{font-size:var(--s2);font-family:var(--f2)!important;color:#BBA6EE;display:flex;align-items:center;gap:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xinf small .li{width:12px;height:12px;color:#FAD867}
+.xrow .btn{flex:none;min-width:70px;justify-content:center;gap:3px}
+.xrow .btn svg,.xrow .btn img{width:14px;height:14px}
+.xdone{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:var(--s2);font-family:var(--f2)!important;color:#86DABA;min-width:70px;justify-content:center}
+.xdone .li{width:13px;height:13px}
+@media (max-width:900px){.xex{padding:10px}.xexl{overflow:visible;grid-template-columns:1fr}}
+
+/* ---------- #16 축제 변주 ---------- */
+.xftw{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:6px 0 2px;padding:6px 8px;background:#FFF1A8;box-shadow:var(--ringw);font-size:var(--s3);font-family:var(--f3)!important;color:var(--ink);line-height:1.4}
+.xftw .li{width:15px;height:15px;flex:none;color:#D9533F}
+.xftw>span{flex:1 1 0;min-width:0}
+.xftw svg:not(.li){width:15px;height:15px;vertical-align:-3px}
+.xftw b{font-weight:normal;color:#AE3436}
+.xftw.ok{background:#C2F2DC}
+.xftb{flex-basis:100%;height:8px;background:#45303A;box-shadow:var(--ring)}
+.xftb i{display:block;height:100%;background:#86BF52}
+
+/* ---------- #17 농장 완성도 ---------- */
+.xsw3 button{min-width:0;white-space:nowrap}
+.xcomp{display:flex;flex-direction:column;gap:12px}
+.xchd{display:flex;align-items:stretch;gap:12px;padding:12px;background:var(--card);box-shadow:var(--ringw),0 3px 0 0 #C6955E}
+.xcpct{flex:none;width:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 6px;background:#3D2326;box-shadow:var(--ring);color:#FFF9EC}
+.xcpct b{font-size:var(--s8);font-family:var(--f8)!important;font-weight:normal;color:#FAD867;line-height:1;text-shadow:0 2px 0 #6E3A1E}
+.xcpct b small{font-size:var(--s5);font-family:var(--f5)!important;margin-left:1px}
+.xcpct span{font-size:var(--s2);font-family:var(--f2)!important;color:#EBC28A}
+.xchr{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.xcti{display:flex;align-items:center;gap:6px;font-size:var(--s4);font-family:var(--f4)!important;color:var(--ink2)}
+.xcti .li{width:18px;height:18px;color:#D9862C;flex:none}
+.xcti b{font-weight:normal;color:var(--ink)}
+.xcbar{display:grid;grid-template-columns:repeat(20,1fr);gap:2px;height:16px;padding:2px;background:#45303A;box-shadow:var(--ring)}
+.xcbar i{background:#5E3530}
+.xcbar i.on{background:#86BF52;box-shadow:inset 0 2px 0 0 #B4DB6A,inset 0 -2px 0 0 #5E9E48}
+.xcbar i.mk{box-shadow:inset -2px 0 0 0 #F2B33D}
+.xcbar i.mk.on{box-shadow:inset 0 2px 0 0 #B4DB6A,inset -2px 0 0 0 #F2B33D}
+.xcsub{font-size:var(--s2);font-family:var(--f2)!important;color:var(--ink3);line-height:1.4}
+.xmile{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.xmc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;background:var(--card);box-shadow:var(--ringw);text-align:center;min-width:0}
+.xmc.rd{background:#FFF1A8;box-shadow:var(--ring);animation:funpulse 1.6s steps(2) infinite}
+.xmc.got{background:#E8F5D0}
+.xmp{font-size:var(--s6);font-family:var(--f6)!important;color:var(--ink);line-height:1}
+.xmt{font-size:var(--s2);font-family:var(--f2)!important;color:var(--ink2);line-height:1.3;min-height:2.6em;display:flex;align-items:center;word-break:keep-all}
+.xmr{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;font-size:var(--s2);font-family:var(--f2)!important;color:var(--ink)}
+.xmr svg{width:14px;height:14px}
+.xmr img{width:40px;height:40px;margin:-6px 0;image-rendering:pixelated}
+.xmc .btn{padding-left:8px!important;padding-right:8px!important}
+.xmok{display:inline-flex;align-items:center;gap:3px;font-size:var(--s2);font-family:var(--f2)!important;color:#3F7D42}
+.xmok .li,.xmlk .li{width:14px;height:14px}
+.xmlk{color:var(--ink3);height:22px;display:flex;align-items:center}
+.xcats{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.xcat{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--card);box-shadow:var(--ringw)}
+.xcat.full{background:#E8F5D0}
+.xci{width:36px;height:36px;flex:none;display:flex;align-items:center;justify-content:center;background:#F3DCA8;box-shadow:var(--ringw)}
+.xci .li{width:20px;height:20px;color:var(--ink2)}
+.xcat.full .xci{background:#B4DB6A}
+.xcb{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.xcn{display:flex;align-items:center;gap:6px}
+.xcn b{font-weight:normal;font-size:var(--s4);font-family:var(--f4)!important;color:var(--ink)}
+.xcn .sp{flex:1}
+.xcv{font-size:var(--s2);font-family:var(--f2)!important;color:var(--ink3)}
+.xcs{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;height:10px;padding:2px;background:#45303A}
+.xcs i{background:#5E3530}
+.xcs i.on{background:#F2B33D;box-shadow:inset 0 2px 0 0 #FAD867}
+.xcat.full .xcs i.on{background:#86BF52;box-shadow:inset 0 2px 0 0 #B4DB6A}
+.xcb small{font-size:var(--s2);font-family:var(--f2)!important;color:var(--ink3)}
+.xcp{flex:none;width:44px;text-align:right;font-size:var(--s5);font-family:var(--f5)!important;color:var(--ink)}
+@media (max-width:520px){
+  .xchd{gap:10px;padding:10px}
+  .xcpct{width:96px}
+  .xmile{grid-template-columns:repeat(2,1fr)}
+  .xcats{grid-template-columns:1fr}
+}
+
+/* ---------- #19 주민 선물 · 생일 ---------- */
+.xgift{display:flex;flex-direction:column;gap:10px}
+.xgh{display:flex;align-items:center;gap:12px;padding:10px 12px!important;margin:0!important}
+.xgp{position:relative;width:64px;height:64px;flex:none;background:#FFE9C7;box-shadow:var(--ringw)}
+.xgp img{width:64px;height:64px;image-rendering:pixelated}
+.xbd{position:absolute;left:-8px;top:-8px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;background:#EB86AA;box-shadow:var(--ring);color:#fff}
+.xbd .li{width:15px;height:15px}
+.xgb{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.xgb>b{font-weight:normal;font-size:var(--s5);font-family:var(--f5)!important;color:var(--ink)}
+.xgb .hearts{color:#D9533F;letter-spacing:1px;font-size:var(--s4)}
+.xgb .hearts span{color:#E6D3B5}
+.xgpt{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:var(--s2);font-family:var(--f2)!important;color:var(--ink3)}
+.xgpt i{width:10px;height:10px;background:#E6D3B5;box-shadow:inset 0 0 0 2px #C6955E}
+.xgpt i.on{background:#EB86AA;box-shadow:inset 0 0 0 2px #C25A88}
+.xgpt .sp{flex:1}
+.xgbd{display:inline-flex;align-items:center;gap:3px}
+.xgbd .li{width:13px;height:13px;color:#C25A88}
+.xgbd b{font-weight:normal;color:#C25A88}
+.bnote.xbdn{background:#FFE0E8!important}
+.bnote.xbdn svg:not(.li){width:16px;height:16px;vertical-align:-3px}
+.xpref{padding:10px 12px!important;margin:0!important}
+.xpref h4 .li{color:#87503A}
+.xpr{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-top:2px dashed rgba(135,80,58,.25)}
+.xpref h4+.xpr{border-top:0}
+.xpl{flex:none;width:92px;display:inline-flex;align-items:center;gap:4px;font-size:var(--s3);font-family:var(--f3)!important;color:var(--ink2);padding-top:3px}
+.xpl .li{width:15px;height:15px}
+.xpr.love .xpl .li{color:#D9533F}.xpr.like .xpl .li{color:#3F7D42}.xpr.hate .xpl .li{color:#5B5F75}
+.xpcs{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:5px}
+.xpcs em{font-style:normal;font-size:var(--s2);font-family:var(--f2)!important;color:var(--ink3);padding-top:4px}
+.xpch{display:inline-flex;align-items:center;gap:3px;padding:2px 6px 2px 2px;background:var(--ivory);box-shadow:var(--ringw);font-size:var(--s2);font-family:var(--f2)!important;color:var(--ink)}
+.xpch img{width:20px;height:20px;image-rendering:pixelated}
+.xgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.xgc{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px 5px;background:var(--card);border:0;box-shadow:var(--ringw);cursor:pointer;color:var(--ink);min-width:0}
+.xgc:hover{background:#FFFBE0}
+.xgc:disabled{opacity:.55;cursor:default}
+.xgc img{width:42px;height:42px;image-rendering:pixelated}
+.xgn{font-size:var(--s2);font-family:var(--f2)!important;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xgq{position:absolute;right:4px;top:3px;font-size:var(--s2);font-family:var(--f2)!important;color:var(--ink2)}
+.xgt{position:absolute;left:3px;top:3px;width:18px;height:18px;display:flex;align-items:center;justify-content:center;box-shadow:var(--ring)}
+.xgt .li{width:12px;height:12px}
+.xgt.love{background:#EB86AA;color:#fff}.xgt.like{background:#B4DB6A;color:#2C5A3D}.xgt.hate{background:#A8AEBE;color:#262634}
+/* 마을 사연 · 퀘스트 창 선물 버튼 */
+.item.xres{align-items:center}
+.item.xres .bd{min-width:0}
+.item.xres .sub{display:flex;align-items:center;gap:2px 10px;flex-wrap:wrap}
+.item.xres .xsb{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.item.xres .xsb.xgpt{gap:3px}
+.item.xres .sub .li{width:13px;height:13px;color:#C25A88}
+.item.xres .sub .xtd{font-weight:normal;color:#C25A88;font-size:inherit;font-family:inherit!important}
+.item.xres .hearts{white-space:nowrap}
+.xgbtn{flex:none;display:inline-flex;align-items:center;gap:4px}
+.xgbtn .li{width:14px;height:14px}
+.qside h4 .xgbtn{margin-left:8px}
+.xsech{margin-left:auto;font-size:var(--s2);font-family:var(--f2)!important;color:var(--ink3);font-weight:normal}
+/* HUD 생일 칩 */
+#xbday{display:flex;align-items:center;gap:6px;cursor:pointer;background:#EB86AA!important;color:#FFF9EC!important;box-shadow:inset 0 2px 0 0 #FFB8CC,var(--ring),0 4px 0 0 #2B1D24!important}
+#xbday .li{width:16px;height:16px;flex:none}
+#xbday b{font-weight:normal;color:#5C2340}
+#xbday img{width:24px;height:24px;margin-left:auto;image-rendering:pixelated}

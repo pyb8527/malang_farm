@@ -1,0 +1,61 @@
+/* x_farm: 작업 규칙 카드 · 비료 · 품질 · 창고 가득 */
+/* ---------- 로봇 업무 탭: 작업 규칙 ---------- */
+.xf-rules .xf-rr{padding:8px 0 2px;border-top:2px dashed rgba(163,111,72,.28)}
+.xf-rules h4+.xf-rr{border-top:0;padding-top:2px}
+.xf-rl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;line-height:1.25;color:var(--ink,#3D2326)}
+.xf-rl .li{width:16px;height:16px;flex:none;color:#87503A}
+.xf-rl b{font-weight:normal;font-family:var(--disp,inherit);font-size:14px;white-space:nowrap}
+.xf-rl small{flex:1 1 200px;min-width:0;font-size:11.5px;color:#87503A}
+.xf-seg{display:flex;gap:4px;padding:3px;background:#E2BC82;box-shadow:inset 2px 2px 0 0 #C6955E,var(--ringw)}
+.xf-seg button{flex:1 1 0;min-width:0;padding:7px 4px;border:0;background:transparent;color:#5E3530;font:inherit;font-size:12.5px;line-height:1.2;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xf-seg button.on{background:#FFF8EA;color:#3D2326;box-shadow:inset -2px -2px 0 0 #C6955E,var(--ring)}
+.xf-keep{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:5px}
+.xf-keep button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px 3px;border:0;background:#FFF8EA;box-shadow:var(--ringw);cursor:pointer;font:inherit;font-size:11px;color:#87503A}
+.xf-keep button img{width:28px;height:28px;image-rendering:pixelated}
+.xf-keep button.on{background:#CFE8B8;color:#2C5A3D;box-shadow:inset 0 0 0 2px #5E9E48}
+.xf-ord{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.xf-or{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 6px;background:#FFF8EA;box-shadow:var(--ringw);min-height:38px}
+.xf-or .xf-on{width:20px;height:20px;flex:none;display:flex;align-items:center;justify-content:center;background:#5E9E48;color:#fff;font-size:12px}
+.xf-or b{font-weight:normal;font-family:var(--disp,inherit);font-size:13.5px;white-space:nowrap}
+.xf-or small{font-size:11px;color:#87503A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.xf-or .sp{flex:1}
+.xf-or .btn{min-width:34px;min-height:30px;padding:0 6px;justify-content:center}
+.xf-or .btn .li{width:16px;height:16px;margin:0}
+
+/* ---------- 밭 관리 창: 비료 줄 ---------- */
+.fldm .xf-frow{margin-top:8px;padding-top:7px;border-top:2px dashed rgba(163,111,72,.28)}
+.fldm .xf-fl{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:13px;color:#5E3530;margin-bottom:6px}
+.fldm .xf-fl .li{width:15px;height:15px;flex:none}
+.fldm .xf-fl small{font-size:11px;color:#87503A}
+.fldm .xf-fbs{display:flex;gap:6px;flex-wrap:wrap}
+.fldm .xf-fbs .btn{flex:1 1 140px;min-width:0;white-space:nowrap;justify-content:center;overflow:hidden;text-overflow:ellipsis}
+.fldm .xf-fbs .btn img{width:18px;height:18px;margin-right:3px;flex:none;image-rendering:pixelated}
+.fldm .xf-fbs .btn .li{width:14px;height:14px;margin-right:3px;flex:none}
+
+/* ---------- 핫바: 비료 칸 ---------- */
+#hotbar .slot.xf-fs img{image-rendering:pixelated}
+#hotbar .slot.xf-fs .pr{white-space:nowrap}
+#hotbar .slot.xf-fs.on{background:#FFE9A8!important}
+
+/* ---------- 시장 · 창고 ---------- */
+.xf-mk{margin:8px 0 0;display:flex;flex-direction:column;gap:6px}
+.xf-mk .xf-as{margin-top:0}
+.xf-mfull{display:flex;align-items:center;gap:6px;font-size:12.5px;line-height:1.35;color:#8A3A1E;background:#FFE6D6;box-shadow:inset 0 0 0 2px #F2B08C;padding:7px 9px}
+.xf-mfull .li{width:16px;height:16px;flex:none}
+.xf-mfull b{font-weight:normal;font-family:var(--disp,inherit)}
+.xf-ql{display:flex;align-items:center;flex-wrap:wrap;gap:2px 5px;font-size:12px;color:#5E3530;padding:0 2px}
+.xf-ql img{width:18px;height:18px;image-rendering:pixelated}
+.xf-ql small{flex:1 1 100%;font-size:11px;color:#87503A}
+.xf-qn{display:inline-flex;gap:4px;margin-left:5px;vertical-align:1px}
+.xf-qn i{font-style:normal;font-size:11px;padding:0 4px;line-height:16px;background:#E6E9F0;color:#3D3F52;box-shadow:inset 0 0 0 1px #A8AEBE;white-space:nowrap}
+.xf-qn i.g{background:#FFF1A8;color:#6E3A1E;box-shadow:inset 0 0 0 1px #D9862C}
+.xf-qn i.k{background:#CFE8B8;color:#2C5A3D;box-shadow:inset 0 0 0 1px #5E9E48}
+
+/* ---------- HUD: 창고 가득 ---------- */
+#storechip.xf-full{background:#FFD6C2!important;box-shadow:inset 0 0 0 2px #D9533F!important;animation:xfFull 1.4s steps(2) infinite}
+#storechip.xf-full #storet{color:#AE3436}
+#storechip.xf-full{position:relative}
+#storechip.xf-full::after{content:'가득';position:absolute;top:-8px;right:-4px;padding:0 4px;font-size:10px;line-height:14px;background:#D9533F;color:#fff;white-space:nowrap;box-shadow:0 0 0 1.5px #4A1828;pointer-events:none}
+@keyframes xfFull{50%{box-shadow:inset 0 0 0 2px #F2805A!important}}
+@media (prefers-reduced-motion:reduce){#storechip.xf-full{animation:none}}
+@media (max-width:440px){.fldm .xf-fbs .btn{flex-basis:100%}}
