@@ -2,7 +2,7 @@
    - 타일 번호: 0..35 = 1번 밭(6×6, G.N 만큼 열림) · 36..50 = 2번 밭(5×3) · 51..65 = 3번 밭(5×3)
    - 2·3번 밭은 남쪽 안개(y≥26) 위에 있어야 해서 세 줄
    - 세이브: G.fields=[{sel,bots:[로봇 키…]}×3] · G.fcur(지금 고른 밭) · G.tiles 66칸
-   - 로봇이 어느 밭에도 없으면 '자동'(모든 밭)
+   - 로봇이 어느 밭에도 없으면 '배정 대기'(v9: 밭일 안 함 · 집에서 기다림) · G.fasg=1 이면 이전 완료, G.fknown 본 적 있는 로봇
    - 이 파일의 최상위 이름은 모두 fld 접두어. 패치(patch12_fields.py)가 쓰는 함수는 선언문(호이스팅)으로 둠 */
 function fldGeo() {
   return fldGeo.g || (fldGeo.g = [
@@ -72,17 +72,32 @@ function fldCanSeed(i) { const c = CB[fldSel(fldOf(i))]; return !!c && fldOwn(c.
 function fldBotFields(k) {
   const L = [];
   for (let f = 0; f < 3; f++) if (fldBuilt(f) && G.fields[f].bots.includes(k)) L.push(f);
-  if (!L.length) for (let f = 0; f < 3; f++) if (fldBuilt(f)) L.push(f);
   return L;
 }
-function fldIsAuto(k) { for (let f = 0; f < 3; f++) if (fldBuilt(f) && G.fields[f].bots.includes(k)) return false; return true; }
-function fldToggleBot(k, f) {
-  if (f === 'a') { for (const o of G.fields) o.bots = o.bots.filter(x => x !== k); }
-  else if (fldIsAuto(k)) { for (const o of G.fields) o.bots = o.bots.filter(x => x !== k); G.fields[f].bots.push(k); }
-  else { const o = G.fields[f]; if (o.bots.includes(k)) o.bots = o.bots.filter(x => x !== k); else o.bots.push(k); }
-  if (R[k] && typeof freeRes === 'function') freeRes(R[k]);
-}
 const FLD_JOBS = ['plant', 'water', 'harvest'];
+/* 밭일을 맡았는데 밭이 하나도 안 정해진 로봇 */
+function fldNeeds(k) { const b = G.bots[k]; return !!b && FLD_JOBS.includes(b.job) && !fldBotFields(k).length; }
+function fldNeedCount() { return Object.keys(G.bots).filter(fldNeeds).length; }
+function fldToggleBot(k, f) {
+  const o = G.fields[f]; if (!o || !fldBuilt(f)) return;
+  if (o.bots.includes(k)) o.bots = o.bots.filter(x => x !== k); else o.bots.push(k);
+  const W = R[k];
+  if (W) {
+    if (typeof freeRes === 'function') freeRes(W);
+    const on = o.bots.includes(k);
+    if (on) { W._fna = 0; sayW(W, `${f + 1}번 밭 맡을게요!`, 1.8); W.hop = 1; }
+    if (W.st === 'idle' || W.st === 'go' && !W.then) { W.st = 'idle'; W.route = []; W.cd = 0; }
+  }
+  bump(); renderHotbar();
+}
+/* 세이브 이전: 예전 '자동'(아무 밭에도 없음) 밭 로봇은 1번 밭으로 · 새 게임의 모비도 1번 밭 */
+(function () {
+  if (!G.fasg) {
+    for (const k of Object.keys(G.bots)) if (fldNeeds(k)) G.fields[0].bots.push(k);
+    G.fasg = 1;
+  }
+  if (!Array.isArray(G.fknown)) G.fknown = Object.keys(G.bots);
+})();
 
 /* ---------- 이동: 동쪽 밭 ↔ 다리 · 길 따라 ---------- */
 function fldZone(p) { return p.x > 44.2 && p.x < 58 && p.y > 20.95 && p.y < 28; }
@@ -102,14 +117,84 @@ goTo = (o => function (W, pts, then) {
   for (const p of arr) { if (p) { for (const v of fldVia(a, p)) out.push(v); out.push(p); a = p; } }
   return o.call(this, W, out, then);
 })(goTo);
-/* 동쪽 밭만 맡은 로봇은 그 밭 근처에서 쉼 */
+/* ---------- 쉬는 자리: 일이 없으면 밭 울타리 밖 쉼터로 (밭 칸 위에서 쉬지 않음) ---------- */
+/* 1번 밭: 남쪽 풀밭 두 줄 · 2·3번 밭: 두 밭이 함께 쓰는 북쪽 길가 (표지판 앞 · 강가는 비움) */
+function fldRestSpots(f) {
+  const out = [];
+  if (f === 0) {
+    const y0 = FY + G.N + 1.95;
+    for (const [dy, sx] of [[0, 0], [1.3, .7]]) for (let x = FX + sx; x <= FX + 5.3; x += 1.4) out.push({ x, y: y0 + dy });
+  } else {
+    const A = fldGeo()[1], Z = fldGeo()[2], signs = [1, 2].filter(fldBuilt).map(fldSignPos);
+    const ya = A.y - 1.05, rows = [[ya, A.x - .3, Z.x + Z.w + 1.2], [ya - 1.2, A.x + A.w + .1, Z.x + .1]];
+    for (const [y, x0, x1] of rows) for (let x = x0; x <= x1; x += 1.1) {
+      if (signs.some(s => Math.abs(x - s.x) < 2.05)) continue; out.push({ x, y });
+    }
+    for (let y = Z.y + .45; y < Z.y + Z.h - .6; y += 1.1) out.push({ x: Z.x + Z.w + 1.65, y });
+  }
+  return out.filter(p => fldHit(p.x, p.y) < 0 && !fldInAny(p.x, p.y, .95));
+}
+/* 지어진 밭 + 울타리 여백 안인지 */
+function fldInAny(x, y, m) {
+  const L = fldGeo();
+  for (let f = 0; f < L.length; f++) {
+    if (!fldBuilt(f)) continue; const F = L[f], w = fldW(f), h = fldH(f);
+    if (x > F.x - m && x < F.x + w + m && y > F.y - m * .6 && y < F.y + h + m) return true;
+  }
+  return false;
+}
+/* 로봇이 쉴 밭: 맡은 밭 중 지금 가장 가까운 곳 */
+function fldRestField(k) {
+  const fs = fldBotFields(k), W = R[k]; if (!fs.length) return -1; if (!W || fs.length === 1) return fs[0];
+  let best = fs[0], bd = 1e9;
+  for (const f of fs) { const F = fldGeo()[f], d = Math.hypot(W.x - (F.x + fldW(f) / 2), W.y - (F.y + fldH(f) / 2)); if (d < bd) { bd = d; best = f; } }
+  return best;
+}
+function fldRestSpot(k) {
+  const f = fldRestField(k); if (f < 0) return null;
+  const grp = x => { const g = fldRestField(x); return g < 0 ? -1 : g ? 1 : 0; };
+  const mates = ORDER.filter(x => G.bots[x] && R[x] && FLD_JOBS.includes(G.bots[x].job) && grp(x) === (f ? 1 : 0))
+    .sort((a, b) => fldRestField(a) - fldRestField(b) || ORDER.indexOf(a) - ORDER.indexOf(b));
+  const S = fldRestSpots(f), i = Math.max(0, mates.indexOf(k));
+  if (!S.length) { const F = fldGeo()[f]; return { x: F.x - 1.2, y: F.y + fldH(f) + 1.4 }; }
+  const p = S[i % S.length], lap = Math.floor(i / S.length);
+  return { x: p.x + lap * .3, y: p.y + lap * .25 };
+}
 idleNear = (o => function (W, c) {
   if (!c && W && W.k && G.bots[W.k] && FLD_JOBS.includes(G.bots[W.k].job)) {
-    const fs = fldBotFields(W.k);
-    if (fs.length && !fs.includes(0)) { const F = fldGeo()[fs[0]]; c = { x: F.x + F.w / 2, y: F.y + F.h / 2 }; }
+    if (!fldBotFields(W.k).length) return o.call(this, W, SPOT.home);
+    const p = fldRestSpot(W.k);
+    if (p) { W.cd = 1.2; if (Math.hypot(W.x - p.x, W.y - p.y) > .3) goTo(W, p, null); return; }
   }
   return o.call(this, W, c);
 })(idleNear);
+/* 밭일 로봇인데 밭이 안 정해짐: 집 앞에서 기다림 */
+think = (o => function (W) {
+  const b = W && G.bots[W.k];
+  if (b && b.bat >= 18 && fldNeeds(W.k)) {
+    W.hold = null; W.status = '밭 배정 대기';
+    if (!W._fna) { W._fna = 1; sayW(W, '밭을 정해 주세요!', 2.8); W.hop = 1; }
+    idleNear(W, SPOT.home); return;
+  }
+  return o.apply(this, arguments);
+})(think);
+/* 새 로봇 · 밭일로 바뀐 로봇: 안내 + 핫바 배지 */
+(function () {
+  const PJ = {}; let T = 0, lastN = -1;
+  const hint = k => toast('bot', `${CH[k].name}의 밭을 정해 주세요`, '로봇 정보 → 업무 탭이나 밭 관리에서 골라요');
+  sepRobots = (o => function (dt) {
+    const r = o.apply(this, arguments);
+    T -= dt || 0; if (T > 0 || (typeof TITLE !== 'undefined' && TITLE)) return r; T = .5;
+    for (const k of Object.keys(G.bots)) {
+      const j = G.bots[k].job;
+      if (!G.fknown.includes(k)) { G.fknown.push(k); if (fldNeeds(k)) setTimeout(() => hint(k), 2600); }
+      else if (PJ[k] && PJ[k] !== j && fldNeeds(k)) { hint(k); if (R[k]) R[k]._fna = 0; }
+      PJ[k] = j;
+    }
+    const n = fldNeedCount(); if (n !== lastN) { lastN = n; renderHotbar(); }
+    return r;
+  })(sepRobots);
+})();
 
 /* ---------- 건설 목록 ---------- */
 (function () {
@@ -198,7 +283,8 @@ renderHotbar = (o => function () {
   const r = o.apply(this, arguments);
   const hb = document.getElementById('hotbar');
   if (hb) {
-    hb.insertAdjacentHTML('afterbegin', `<div class="slot fslot" id="fldchip" title="밭 관리"><span class="k">밭</span><b class="fnum">${G.fcur + 1}</b><span class="pr">관리</span></div>`);
+    const nn = fldNeedCount();
+    hb.insertAdjacentHTML('afterbegin', `<div class="slot fslot${nn ? ' need' : ''}" id="fldchip" title="${nn ? `밭이 안 정해진 로봇 ${nn}대` : '밭 관리'}"><span class="k">밭</span><b class="fnum">${G.fcur + 1}</b><span class="pr">관리</span>${nn ? `<i class="fl-bdg">${nn}</i>` : ''}</div>`);
     hb.querySelector('#fldchip').onclick = () => openModal('fields', G.fcur);
   }
   return r;
@@ -231,11 +317,13 @@ function fldHTML() {
   }
   const ks = ORDER.filter(k => G.bots[k] && FLD_JOBS.includes(G.bots[k].job));
   const built = [0, 1, 2].filter(fldBuilt);
-  h += `<div class="fl-fsec">${I('bot')}<span>밭일 담당 로봇</span><span class="sp"></span><small>자동 = 모든 밭</small></div>`;
+  const nn = ks.filter(fldNeeds).length;
+  h += `<div class="fl-fsec">${I('bot')}<span>밭일 담당 로봇</span><span class="sp"></span><small>정해 준 밭에서만 일해요</small></div>`;
+  if (nn) h += `<div class="fl-fwarn">${I('triangle-alert')}<span>밭이 안 정해진 로봇 <b>${nn}대</b> · 밭 번호를 눌러 맡겨요</span></div>`;
   if (!ks.length) h += `<div class="empty fl-fempty">밭일(물 주기 · 수확 · 씨앗 심기)을 맡은 로봇이 없어요<br>로봇 창에서 일을 정해 줘요</div>`;
   else h += `<div class="fl-fbots">` + ks.map(k => {
-    const b = G.bots[k], auto = fldIsAuto(k), J = JOBS[b.job];
-    return `<div class="fl-fbot"><img src="${TH.bot[k]}" alt=""><div class="fl-fbn"><b>${CH[k].name}</b><small>${J.e} ${J.n}</small></div><div class="fl-ftg"><button class="${auto ? 'on' : ''}" data-bk="${k}" data-bf="a">자동</button>${built.map(f => `<button class="${!auto && G.fields[f].bots.includes(k) ? 'on' : ''}" data-bk="${k}" data-bf="${f}">${f + 1}번</button>`).join('')}</div></div>`;
+    const b = G.bots[k], need = fldNeeds(k), J = JOBS[b.job];
+    return `<div class="fl-fbot${need ? ' need' : ''}"><img src="${TH.bot[k]}" alt=""><div class="fl-fbn"><b>${CH[k].name}</b><small>${need ? '<em>밭 배정 대기</em>' : `${J.e} ${J.n}`}</small></div><div class="fl-ftg">${built.map(f => `<button class="${G.fields[f].bots.includes(k) ? 'on' : ''}" data-bk="${k}" data-bf="${f}">${f + 1}번</button>`).join('')}</div></div>`;
   }).join('') + `</div>`;
   return h + `</div>`;
 }
@@ -244,9 +332,31 @@ function fldBind(B) {
   B.querySelectorAll('[data-fs]').forEach(el => el.onclick = e => { e.stopPropagation(); const f = +el.dataset.fs; fldSetCrop(f, el.dataset.c); fldSetCur(f); renderModal(); });
   B.querySelectorAll('[data-fa]').forEach(el => el.onclick = e => { e.stopPropagation(); fldPlantAll(+el.dataset.fa); renderModal(); });
   B.querySelectorAll('[data-fsd]').forEach(el => el.onclick = e => { e.stopPropagation(); fldSeederTap(+el.dataset.fsd); });
-  B.querySelectorAll('[data-bk]').forEach(el => el.onclick = () => { fldToggleBot(el.dataset.bk, el.dataset.bf === 'a' ? 'a' : +el.dataset.bf); renderModal(); });
+  B.querySelectorAll('[data-bk]').forEach(el => el.onclick = () => { fldToggleBot(el.dataset.bk, +el.dataset.bf); sfx('open'); renderModal(); });
+}
+/* 로봇 정보 · 업무 탭: 담당 밭 고르기 (여러 개) */
+function fldBotCard(k) {
+  const b = G.bots[k]; if (!b || !FLD_JOBS.includes(b.job)) return '';
+  const built = [0, 1, 2].filter(fldBuilt), need = fldNeeds(k);
+  return `<div class="card2 fl-bcard${need ? ' need' : ''}"><h4>${I('sprout')}담당 밭<span class="sp"></span><small>여러 개 고를 수 있어요</small></h4>`
+    + `<div class="fl-bchips">${built.map(f => { const on = G.fields[f].bots.includes(k), c = CB[fldSel(f)]; return `<button class="fl-bchip${on ? ' on' : ''}" data-bfc="${f}"><span class="fl-bck">${I(on ? 'check' : 'plus')}</span><span class="fl-bct"><b>${f + 1}번 밭</b><small>${c ? c.n : ''}</small></span></button>`; }).join('')}</div>`
+    + (need ? `<div class="fl-bwarn">${I('triangle-alert')}<span>밭을 골라 줘야 일을 시작해요 · 지금은 집 앞에서 기다려요</span></div>` : '') + `</div>`;
 }
 renderModal = (o => function () {
+  if (modal === 'bot') {
+    const r = o.apply(this, arguments);
+    try {
+      const B = $('wbody'), k = marg, jb = botTab === 'job' && B && B.querySelector('.pbody .jobs');
+      if (jb && G.bots[k]) {
+        const card = jb.closest('.card2'), h = fldBotCard(k);
+        if (card && h) {
+          card.insertAdjacentHTML('afterend', h);
+          B.querySelectorAll('[data-bfc]').forEach(el => el.onclick = () => { fldToggleBot(k, +el.dataset.bfc); sfx('open'); const st = B.scrollTop; renderModal(); B.scrollTop = st; });
+        }
+      }
+    } catch (e) { console.error(e); }
+    return r;
+  }
   if (modal !== 'fields') return o.apply(this, arguments);
   mver = VER; const B = $('wbody');
   const st = B.scrollTop, sl = [...B.querySelectorAll('.fl-fseeds')].map(e => e.scrollLeft), first = !B.querySelector('.fldm');

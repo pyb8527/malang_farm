@@ -20,7 +20,7 @@ rep("const cv=document.getElementById('cv'),ctx=cv.getContext('2d');", "const cv
 rep("const blit=(s,x,y,sc=1)=>", "let blit=(s,x,y,sc=1)=>")
 
 # ---------- 아트 팩 + 엔진: draw() 바로 앞 ----------
-ALL = ['art_nature.js', 'art_build.js', 'art_chars.js', 'art_crops.js', 'art_items.js']
+ALL = ['art_nature.js', 'art_build.js', 'art_chars.js', 'art_crops.js', 'art_items.js', 'art_world.js']
 if os.environ.get('PXPACKS') is not None: ALL = [f for f in os.environ['PXPACKS'].split(',') if f]
 packs = [f for f in ALL if os.path.exists(os.path.join(PX, f))]
 code = rd(PX, 'px.js') + '\n' + '\n'.join(rd(PX, f) for f in packs) + '\n' + rd(PX, 'engine.js') + '\n' + ''.join(rd(PX, f) + '\n' for f in ['fx.js', 'scenes.js', 'layout.js'] if os.path.exists(os.path.join(PX, f))) + 'pxInstall();\n'

@@ -51,3 +51,21 @@
 .fldm .fl-facts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .fldm .fl-facts .btn{flex:1 1 auto;min-width:0;white-space:nowrap;justify-content:center}
 .fldm .fl-facts .btn .li{width:15px;height:15px;margin-right:3px;flex:none}
+/* v9 밭 배정: 핫바 배지 · 경고 · 로봇 정보 담당 밭 */
+#hotbar .fslot .fl-bdg{position:absolute;top:-5px;right:-5px;z-index:2;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#D9533F;color:#fff;font-style:normal;font-family:var(--disp);font-size:11.5px;line-height:17px;text-align:center;box-shadow:0 0 0 2px #FFFBE0;animation:flbdg 1.6s ease-in-out infinite}
+@keyframes flbdg{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.fldm .fl-fwarn,.fl-bwarn{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.35;color:#8A3A1E;background:#FFE6D6;border:2px solid #F2B08C;border-radius:10px;padding:6px 8px}
+.fldm .fl-fwarn .li,.fl-bwarn .li{width:15px;height:15px;flex:none}
+.fldm .fl-fbot.need{border-color:#F2B08C;background:#FFF5EC}
+.fldm .fl-fbn small em{font-style:normal;color:#C2502E;font-weight:700}
+.fl-bcard.need{box-shadow:0 0 0 2px #F2B08C}
+.fl-bchips{display:flex;gap:6px;flex-wrap:wrap}
+.fl-bchip{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:11px;border:2px solid var(--line);background:#FFFBF0;color:var(--ink2);cursor:pointer;text-align:left}
+.fl-bchip b{font-family:var(--disp);font-weight:normal;font-size:14px;white-space:nowrap;color:var(--ink)}
+.fl-bchip .fl-bct{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.fl-bchip small{font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fl-bchip .fl-bck{width:20px;height:20px;flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center;background:var(--soft,#F3E7D3);color:var(--ink3)}
+.fl-bchip .fl-bck .li{width:14px;height:14px}
+.fl-bchip.on{background:#E3F4CF;border-color:#3E7A43}
+.fl-bchip.on .fl-bck{background:#5E9E48;color:#fff}
+.fl-bwarn{margin-top:8px}

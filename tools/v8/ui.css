@@ -1,0 +1,81 @@
+/* ==== v8 UI: HUD 접기 손잡이 · 창 도움말 ==== */
+.uitg{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 9px 0 7px;margin:0;border:0!important;cursor:pointer;background:#3D2326!important;color:#FFF4D9;box-shadow:inset 0 2px 0 0 #5E3530,var(--ring),0 3px 0 0 #2B1D24!important;font-size:var(--s3);font-family:var(--f3)!important;line-height:1;white-space:nowrap;pointer-events:auto;-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:relative}
+.uitg:active{transform:translateY(2px);box-shadow:inset 0 2px 0 0 #5E3530,var(--ring),0 1px 0 0 #2B1D24!important}
+.uitg .li{width:15px;height:15px;color:#FFD84D;flex:none}
+.uitg .uichv{fill:#FFD84D;flex:none;display:block}
+.uitg b{font-weight:normal}
+.uitg .uiex{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:14px;height:16px;padding:0 2px;background:#D9533F;color:#FFF9EC;font-style:normal;font-size:12px;line-height:1;box-shadow:inset 1px 1px 0 0 #F2805A,0 0 0 2px #2B1D24;animation:uibob 1s steps(2) infinite}
+@keyframes uibob{50%{transform:translateY(-2px)}}
+
+/* 로봇 칸 */
+#party>.uitg{grid-column:1/-1;justify-self:start;align-self:start;order:-1}
+#party.uicz>.pf{display:none!important}
+#party.uicz{max-height:none!important;overflow:visible!important}
+#party .uitg .uin{font-size:var(--s4);font-family:var(--f4)!important}
+
+/* 목표 · 퀘스트 */
+#quests>.uitg{align-self:flex-end;flex:none}
+#quests.uicz>.goal,#quests.uicz>.qc{display:none!important}
+#quests .uitg .uip{display:inline-flex;align-items:center;gap:3px}
+#quests .uitg .uidot{opacity:.55}
+#quests .uitg .uil{color:#FFF4D9}
+
+/* 작물 칸 */
+#hotbar>.uitg{flex:none;align-self:stretch;height:auto;min-height:40px;padding:0 4px;margin-right:2px;position:sticky;left:0;z-index:2;justify-content:center;background:#3D2326!important;box-shadow:inset 0 2px 0 0 #5E3530,var(--ring)!important}
+#hotbar>.uitg:active{transform:none}
+#hotbar.uicz{overflow:visible}
+#hotbar.uicz>:not(.uitg){display:none!important}
+#hotbar.uicz>.uitg{margin-right:0;padding:0 6px 0 4px;gap:4px}
+#hotbar .uicr{position:relative;width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:#FFF9EC;box-shadow:inset 2px 2px 0 0 #F3DCA8,var(--ringw)}
+#hotbar .uicr img{width:32px;height:32px;image-rendering:pixelated}
+#hotbar .uifn{position:absolute;left:-5px;top:-7px;min-width:14px;height:15px;padding:0 2px;display:flex;align-items:center;justify-content:center;background:#5E9E48;color:#FFF9EC;font-size:var(--s1);font-family:var(--f1)!important;box-shadow:0 0 0 2px #2B1D24}
+
+/* 짧은 펼침/접힘 움직임 */
+#party.uiin>:not(.uitg),#hotbar.uiin>:not(.uitg){animation:uiinx .2s cubic-bezier(.2,.9,.3,1) both}
+#quests.uiin>:not(.uitg){animation:uiiny .2s cubic-bezier(.2,.9,.3,1) both}
+#party.uiout>:not(.uitg),#hotbar.uiout>:not(.uitg){animation:uioutx .13s ease-in both}
+#quests.uiout>:not(.uitg){animation:uiouty .13s ease-in both}
+@keyframes uiinx{from{opacity:0;transform:translateX(-10px)}}
+@keyframes uiiny{from{opacity:0;transform:translateY(-8px)}}
+@keyframes uioutx{to{opacity:0;transform:translateX(-10px)}}
+@keyframes uiouty{to{opacity:0;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){#party.uiin>*,#hotbar.uiin>*,#quests.uiin>*,#party.uiout>*,#hotbar.uiout>*,#quests.uiout>*{animation:none!important}}
+
+/* ---------- 창 도움말 ---------- */
+#wtitle .uihq{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-left:10px;padding:0;border:0!important;cursor:pointer;vertical-align:middle;background:#F2B33D!important;color:#3D2326;font-size:16px;font-family:var(--f4)!important;font-weight:700;line-height:1;text-shadow:none;box-shadow:inset 2px 2px 0 0 #FAD867,inset -2px -2px 0 0 #D9862C,var(--ring)!important;flex:none}
+#wtitle .uihq:active{transform:translateY(1px)}
+#uihelp{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(43,29,36,.6);animation:uihf .14s ease-out}
+#uihelp.out{animation:uihfo .14s ease-in both}
+@keyframes uihf{from{opacity:0}}
+@keyframes uihfo{to{opacity:0}}
+#uihelp .uihb{width:min(380px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:16px 16px 18px;display:flex;flex-direction:column;gap:12px;animation:uihp .18s cubic-bezier(.2,1.3,.4,1)}
+@keyframes uihp{from{transform:translateY(10px) scale(.96)}}
+#uihelp .uihh{display:flex;align-items:center;gap:8px;color:#3D2326;font-size:var(--s5);font-family:var(--f5)!important}
+#uihelp .uihh b{font-weight:normal}
+#uihelp .uihh .li{width:22px;height:22px;color:#D9533F}
+#uihelp .uihs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+#uihelp .uihs li{display:flex;align-items:flex-start;gap:8px;padding:8px 9px;background:#FFF4D9;box-shadow:inset 2px 2px 0 0 #F3DCA8,var(--ringw)}
+#uihelp .uihn{flex:none;width:18px;height:18px;display:flex;align-items:center;justify-content:center;margin-top:2px;background:#3D2326;color:#FFD84D;font-size:var(--s1);font-family:var(--f1)!important}
+#uihelp .uihi{flex:none;width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:#F2B33D;color:#3D2326;box-shadow:inset 2px 2px 0 0 #FAD867,inset -2px -2px 0 0 #D9862C,var(--ring)}
+#uihelp .uihi .li{width:18px;height:18px}
+#uihelp .uihs b{display:block;color:#3D2326;font-weight:normal;font-size:var(--s4);font-family:var(--f4)!important;line-height:1.3}
+#uihelp .uihs p{margin:3px 0 0;color:#6B4A36;font-size:var(--s2);font-family:var(--f2)!important;line-height:1.5;word-break:keep-all}
+#uihelp .uihs p b{display:inline;font-size:inherit;font-family:inherit!important;color:#C2477A}
+#uihelp #uihok{align-self:center;min-width:140px}
+
+/* 공방: 기계 설명 · 레시피 한 줄 */
+.uimd{display:flex;align-items:center;gap:6px;margin:2px 0 8px;padding:6px 9px;background:#E9CB96;box-shadow:inset 2px 2px 0 0 #D8B47C;color:#5E3A1E;font-size:var(--s2);font-family:var(--f2)!important;line-height:1.4}
+.uimd .li{width:15px;height:15px;flex:none;color:#87503A}
+.uimd b{font-weight:normal;color:#3D2326}
+.uirl{margin:2px 0 0;color:#87503A;font-size:var(--s2);font-family:var(--f2)!important;line-height:1.35;word-break:keep-all}
+.uirl b{font-weight:normal;color:#3D2326}
+
+/* 데스크톱: 위 창고 칸과 살짝 띄움 */
+@media (min-width:721px){#quests>.uitg{margin-top:4px}}
+/* 가로로 낮은 화면: 원래 숨기던 목표·퀘스트를 접힌 알약으로, 펼치면 메뉴 위까지만 */
+@media (max-height:560px) and (min-width:721px){
+  #quests.uicz{display:flex!important}
+  #quests:has(>.uitg){display:flex!important;max-height:calc(100vh - 250px);overflow-y:auto;scrollbar-width:none;padding:0 4px 6px}
+  #quests:has(>.uitg)>*{flex-shrink:0}
+  #quests:has(>.uitg)>.qc{display:none!important}
+}

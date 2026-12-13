@@ -298,7 +298,7 @@ function ac_bot(P, k, f) {
   /* 6) 얼굴 */
   ac_lay(P, null, L => ac_botFace(ac_o(L, ox, B), C, f));
   /* 7) 모자 */
-  ac_lay(P, '#10153A', L => ac_botCap(ac_o(L, ox, B), f));
+  if (!f.nocap) ac_lay(P, '#10153A', L => ac_botCap(ac_o(L, ox, B), f));
   /* 8) 모자 위 장식 */
   ac_lay(P, C.OL, L => {
     const q = ac_o(L, ox, B);
@@ -320,10 +320,10 @@ function ac_bot(P, k, f) {
     const q = ac_o(L, ox, B), a = f.aF || [15, 16, 16, 18];
     ac_botArm(q, a[0], a[1], a[2], a[3], armC);
     q.px(a[0], a[1], k === 'x' ? '#5A607A' : C.hi);
-    if (f.tool === 'down') ac_mallet(q, a[2] + 1, a[3] - 1, false);
-    if (f.tool === 'up') ac_mallet(q, a[2], a[3], true);
+    if (f.tool === 'down' && !f.notool) ac_mallet(q, a[2] + 1, a[3] - 1, false);
+    if (f.tool === 'up' && !f.notool) ac_mallet(q, a[2], a[3], true);
   });
-  if (!f.icon) P.shadow(10.5, 23, 6.5, 1.6, .28);
+  if (!f.icon) P.shadow(10.5 + ox - 1, 23 + oy, 6.5, 1.6, .28);
 }
 
 /* 프레임 정의 */
@@ -599,3 +599,245 @@ pxDef('hold:basket', 10, 10, 5, 5, p => {
   p.px(1, 3, 'w1'); p.px(1, 2, 'w1'); p.px(2, 1, 'w1'); p.hl(3, 0, 4, 'w1'); p.px(7, 1, 'w1'); p.px(8, 2, 'w1'); p.px(8, 3, 'w1');
   /* 손잡이: 가는 고리 */
 });
+
+/* ===================================================================
+   착용 장비 (v9): 로봇 몸에 직접 얹는 모자 · 손 도구 · 등 장비
+   - 장비마다 붙는 자리 기준 (0,0) 으로 그림 → 프레임마다 머리 · 손 · 등 위치를 따라감
+       모자  (0,0) = 로봇 (11, 8+dy)  챙 아래 가운데
+       도구  (0,0) = 앞손 (aF[2]+2, aF[3]+dy+1)
+       등    (0,0) = 로봇 (6, 16+dy)  등 쪽 몸 가장자리
+   - 합친 그림 이름: bot:<k>:<프레임>:E<모자>.<도구>.<등>  (32x38, 기준점 16,33 = 로봇 10,23)
+     이름이 bot: 으로 시작해서 스킨(팔레트 바꾸기)도 그대로 먹고, 장비 색은 팔레트 색이라 안 바뀜
+   =================================================================== */
+const ac_EQ_OX = 6, ac_EQ_OY = 10, ac_EQ_W = 32, ac_EQ_H = 38;
+/* 모자 중 우편 모자를 남겨 두는 것 (헤드셋은 모자 위에 씀) */
+const ac_EQ_KEEPCAP = { headset: 1 };
+function ac_eqLine(q, pts, c) { for (let i = 1; i < pts.length; i++) q.line(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1], c); }
+const ac_EQART = {
+  /* ---------- 모자 ---------- */
+  straw: q => q.map([
+    '.....yyyyyy.....',
+    '....yYYyyyyya...',
+    '....yYyyyyyya...',
+    '....rRrrrrrrr...',
+    '.bBbbbbbbbbbbbb.',
+    'bbbbbabbbbbbabbb',
+    '.dddddddddddddd.',
+  ], { Y: 'y5', y: 'y4', a: 'y2', r: 'r3', R: 'r4', B: 'y5', b: 'y3', d: 'y1' }, -8, -6),
+  bandana: q => {
+    q.map([
+      '....pppppppp....',
+      '..ppPppppppppp..',
+      '.pPpppppppppppp.',
+      'tpPppppppppppppp',
+      'ttdddddddddddddd',
+      '.t..............',
+    ], { p: 'p3', P: 'p4', d: 'p2', t: 'p2' }, -8, -4);
+    for (const [x, y] of [[-4, -3], [1, -3], [5, -2], [-2, -1], [3, -1], [-6, -1]]) q.px(x, y, 'W');
+  },
+  helmet: q => q.map([
+    '.....yyyyyy......',
+    '...yyYyyHyyyy....',
+    '..yYyyyyHyyyyy...',
+    '..yYyyyyHyyyyy...',
+    '.ddddddddddddddd.',
+    '.........dddddddd',
+  ], { Y: 'y5', y: 'y3', H: 'y4', d: 'y2' }, -8, -5),
+  flower: q => {
+    for (let x = -7; x <= 6; x++) { q.px(x, -1, 'g3'); q.px(x, 0, 'g2'); }
+    q.px(-4, -1, 'g4'); q.px(3, -1, 'g4');
+    const F = [[-6, -2, 'p3', 'y4'], [-2, -3, 'W', 'y3'], [2, -2, 'y4', 'y2'], [5, -3, 'v3', 'y4']];
+    for (const [x, y, c, m] of F) { q.px(x, y - 1, c); q.px(x - 1, y, c); q.px(x + 1, y, c); q.px(x, y + 1, c); q.px(x, y, m); }
+  },
+  crown: q => {
+    q.map([
+      '.Y...Y...Y.',
+      'yyy.yyy.yyy',
+      'yyyyyyyyyyy',
+      'yryyybyyygy',
+      'ddddddddddd',
+    ], { y: 'y3', Y: 'y5', d: 'y1', r: 'r3', b: 'c3', g: 't3' }, -5, -4);
+    q.px(-4, -1, 'r5'); q.px(0, -1, 'c5'); q.px(4, -1, 't5'); q.vl(-5, -2, 2, 'y4');
+  },
+  beret: q => q.map([
+    '.......s........',
+    '...rrrrrrrr.....',
+    '.rrRRrrrrrrrr...',
+    'rrRrrrrrrrrrrrr.',
+    '.rrrrrrrrrrrrrr.',
+    '..ddddddddddd...',
+  ], { r: 'r3', R: 'r4', d: 'r2', s: 'r1' }, -8, -5),
+  headset: q => {
+    ac_eqLine(q, [[-6, -1], [-6, -4], [-4, -6], [-2, -7], [2, -7], [4, -5], [5, -2]], 's2');
+    q.px(-3, -7, 's4'); q.px(-5, -5, 's4');
+    q.rect(-8, 0, 3, 5, 'c3'); q.vl(-8, 0, 5, 'c4'); q.vl(-6, 0, 5, 'c2'); q.px(-7, 2, 'c5');
+    q.line(-6, 4, -2, 6, 's1'); q.rect(-1, 6, 2, 2, 'r3'); q.px(-1, 6, 'r4');
+  },
+  /* ---------- 손 도구 (pose: 'down' 일하는 중 · 'up' 들어 올림 · 없음 들고 다님) ---------- */
+  wcan: (q, pose) => {
+    q.map([
+      '..ss....',
+      '.s..s...',
+      'bbbbbbnn',
+      'bBbbbbn.',
+      '.ddddd..',
+    ], { s: 's2', b: 'b3', B: 'b5', d: 'b2', n: 'b2' }, -2, -1);
+    if (pose === 'down') { q.px(7, 3, 'b4'); q.px(8, 5, 'b4'); q.px(6, 5, 'b5'); }
+  },
+  trowel: q => q.map([
+    '.w.',
+    '.w.',
+    '.W.',
+    '.s.',
+    'sSs',
+    'sSs',
+    '.s.',
+  ], { w: 'w3', W: 'w2', s: 's4', S: 's5' }, -1, -2),
+  mallet: q => q.map([
+    'WRRRs',
+    'WRRRs',
+    'WrrrS',
+    '..y..',
+    '..y..',
+    '..y..',
+    '..Y..',
+    '..Y..',
+  ], { W: 'W', R: 'r3', r: 'r2', s: 's5', S: 's4', y: 'y3', Y: 'y1' }, -2, -7),
+  sickle: q => {
+    q.vl(0, -3, 5, 'w3'); q.px(0, -4, 's3');
+    ac_eqLine(q, [[0, -5], [1, -6], [3, -6], [4, -5], [5, -4], [5, -2]], 'y4');
+    q.px(2, -7, 'y5'); q.px(1, -7, 'y5'); q.px(4, -6, 'y3'); q.px(6, -3, 'y3'); q.px(6, -2, 'y2');
+  },
+  multi: q => q.map([
+    'S...S',
+    'SS.SS',
+    '.SsS.',
+    '..S..',
+    '..s..',
+    '..r..',
+    '..R..',
+    '..r..',
+  ], { S: 's5', s: 's4', r: 'r3', R: 'r4' }, -2, -7),
+  basket: q => {
+    q.map([
+      '..ddd..',
+      '.d.r.d.',
+      '.dgrRy.',
+      'hhhhhhh',
+      'dmdmdmd',
+      '.dmdmd.',
+    ], { d: 'd2', r: 'r3', R: 'r4', g: 'g3', y: 'y3', h: 'd5', m: 'd4' }, -3, -2);
+  },
+  scanner: (q, pose) => {
+    q.map([
+      'sssss',
+      'sCCCs',
+      'sCtCs',
+      'sssss',
+      '.srs.',
+      '.sss.',
+    ], { s: 's5', C: 'c0', t: 't3', r: 'r3' }, -1, -4);
+    if (pose === 'down') { q.px(4, 2, 'p4'); q.px(5, 3, 'p4'); q.px(6, 4, 'p3'); }
+    else { q.px(2, -3, 't5'); }
+  },
+  /* ---------- 등 (몸 뒤에 깔림) ---------- */
+  pack: q => q.map([
+    '.hhhh.',
+    'hhhhhh',
+    'mmmmmm',
+    'wWwwww',
+    'wWwyww',
+    'wWwwww',
+    'wwwwww',
+    'wmmmmw',
+    '.ssss.',
+  ], { h: 'w5', m: 'w3', w: 'w4', W: 'w5', y: 'y4', s: 'w2' }, -5, -4),
+  mailbag: q => q.map([
+    '.rrrrrr.',
+    'rRrrrrrr',
+    'rRrrrrrr',
+    'dddddddd',
+    'rRrryyrr',
+    'rRrryYrr',
+    'rRrrrrrr',
+    'rrrrrrrr',
+    '.dddddd.',
+  ], { r: 'r3', R: 'r4', d: 'r2', y: 'y4', Y: 'y5' }, -6, -5),
+  solar: q => {
+    const wing = (x0, y0, w, h, sk) => {
+      for (let r = 0; r < h; r++) {
+        const sh = Math.floor(r * sk);
+        for (let c = 0; c < w; c++) {
+          const edge = r === 0 || r === h - 1 || c === 0 || c === w - 1;
+          q.px(x0 + c + sh, y0 + r, edge || c % 3 === 0 ? 'c1' : (r === 1 && c % 3 === 1 ? 'c5' : 'c3'));
+        }
+      }
+    };
+    q.line(-3, -6, 0, -2, 's3'); q.line(-4, -3, 0, -1, 's3');
+    wing(-10, -11, 7, 5, .5); wing(-11, -5, 7, 4, 0);
+  },
+  rocket: (q, pose, ph) => {
+    for (const [x, y] of [[-7, -5], [-4, -6]]) {
+      q.rect(x, y + 2, 3, 7, 's5'); q.vl(x, y + 2, 7, 'W'); q.vl(x + 2, y + 2, 7, 's4');
+      q.hl(x, y + 1, 3, 'r3'); q.px(x + 1, y, 'r3'); q.px(x, y + 1, 'r4');
+      q.px(x + 1, y + 4, 'c3');
+      q.hl(x, y + 8, 3, 'r2');
+      const f = ph ? [3, 2, 1] : [2, 3, 1];
+      q.hl(x, y + 9, 3, 'y4'); if (f[0] >= 3) q.hl(x, y + 10, 3, 'y3'); else q.px(x + 1, y + 10, 'y3');
+      q.px(x + 1, y + 11, ph ? 'r4' : 'y3'); if (!ph) q.px(x + 1, y + 12, 'r4');
+    }
+  },
+  cape: (q, pose, ph, wag) => {
+    for (let r = -1; r <= 6; r++) {
+      const L = -Math.floor((r + 1) * .75) - (wag && r > 1 ? 1 : 0), R = 2;
+      for (let x = L; x <= R; x++) q.px(x, r, x === L ? 'b3' : x === L + 1 && r < 4 ? 'b5' : 'b4');
+    }
+    const L6 = -6 - (wag ? 1 : 0);
+    for (let x = L6; x <= 1; x += 2) q.px(x, 7, 'b3');
+    q.px(1, -1, 'y3'); q.px(2, -1, 'y4');
+  },
+  umbrella: (q, pose, ph) => {
+    /* 머리 위에 떠 있는 우산 드론 (등 기준점에서 위로) */
+    const cx = 5, b = -18 + (ph ? 0 : -1);
+    q.hl(cx - 2, b - 6, 5, 's4'); q.px(cx, b - 6, 's2'); q.px(cx, b - 5, 's2');
+    q.map([
+      '...pppppp...',
+      '.pPPpppppPp.',
+      'pPpppppppppp',
+      'p.pp.pp.pp.p',
+    ], { p: 'p3', P: 'p4' }, cx - 6, b - 4);
+    q.vl(cx, b, 2, 'w1'); q.px(cx - 1, b + 1, 'w1');
+  },
+};
+const ac_EQSLOT = { straw: 'hat', bandana: 'hat', helmet: 'hat', flower: 'hat', crown: 'hat', beret: 'hat', headset: 'hat', wcan: 'tool', trowel: 'tool', mallet: 'tool', sickle: 'tool', multi: 'tool', basket: 'tool', scanner: 'tool', pack: 'back', mailbag: 'back', solar: 'back', rocket: 'back', cape: 'back', umbrella: 'back' };
+/* 한 프레임 합치기 */
+function ac_botEq(P, k, fr, hat, tool, back) {
+  const F = ac_BOT_FR[fr] || ac_BOT_FR.i0, OX = ac_EQ_OX, OY = ac_EQ_OY, dy = F.dy || 0, B = OY + dy;
+  const ph = /[13]$/.test(fr) ? 1 : 0, a = F.aF || [15, 16, 16, 18];
+  const keepMallet = tool === 'mallet';
+  if (back && ac_EQART[back]) ac_lay(P, 'o', L => ac_EQART[back](ac_o(L, OX + 6, B + 16), F.tool, ph, F.wag));
+  ac_bot(P, k, Object.assign({}, F, { ox: 1 + OX, oy: OY, nocap: !!(hat && !ac_EQ_KEEPCAP[hat]), notool: !!(tool && !keepMallet) }));
+  if (hat && ac_EQART[hat]) ac_lay(P, 'o', L => ac_EQART[hat](ac_o(L, OX + 11, B + 8)));
+  if (tool && ac_EQART[tool] && !(keepMallet && F.tool)) ac_lay(P, 'o', L => ac_EQART[tool](ac_o(L, OX + a[2] + 2, B + a[3] + 1), F.tool));
+}
+/* 이름 → 필요할 때 정의 (프레임 · 장비 조합마다 한 번만 그림) */
+function ac_botEqName(k, fr, eq, busyHand) {
+  if (!eq || !ac_BOTS[k]) return null;
+  const ok = (id, s) => id && ac_EQART[id] && ac_EQSLOT[id] === s ? id : '';
+  const hat = ok(eq.hat, 'hat'), tool = busyHand ? '' : ok(eq.tool, 'tool'), back = ok(eq.back, 'back');
+  if (!hat && !tool && !back) return null;
+  if (!ac_BOT_FR[fr]) fr = 'i0';
+  const n = `bot:${k}:${fr}:E${hat}.${tool}.${back}`;
+  if (!PXDEF[n]) pxDef(n, ac_EQ_W, ac_EQ_H, 10 + ac_EQ_OX, 23 + ac_EQ_OY, P => ac_botEq(P, k, fr, hat, tool, back));
+  return n;
+}
+/* 아이콘(20x20, 정면)에 모자만 */
+function ac_botIconName(k, hat) {
+  if (!hat || !ac_EQART[hat] || ac_EQSLOT[hat] !== 'hat' || !ac_BOTS[k]) return 'bot:' + k + ':icon';
+  const n = `bot:${k}:icon:E${hat}`;
+  if (!PXDEF[n]) pxDef(n, 20, 20, 10, 10, P => {
+    ac_bot(P, k, { icon: 1, ox: 0, oy: 1, front: 1, nocap: !ac_EQ_KEEPCAP[hat] });
+    ac_lay(P, 'o', L => ac_EQART[hat](ac_o(L, 10, 9)));
+  });
+  return n;
+}

@@ -298,27 +298,34 @@
   const WATER = {
     pond: ['#7DD4C9', '#6CC7BD', '#5BB8AF', '#4CA8A1', '#409993', '#368A86'],
     river: ['#6DBEEB', '#5BACE0', '#4D9BD3', '#428BC4', '#3A7DB6', '#3370A8'],
+    sea: ['#8EE0D4', '#6FD0CB', '#4DB3CC', '#3893C4', '#2D77B2', '#285FA0'],
   };
-  function fishBuild(u, v, river, sk) {
-    const GR = grassR(sk), win = sk === 'wi', rnd = seeded(river ? 911 : 313), g = fit(FB.bg, u, v);
-    const hz = Math.round(v * .27), W = WATER[river ? 'river' : 'pond'];
-    const L = { u, v, hz, river, sk, W };
+  function fishBuild(u, v, river, sk, sea) {
+    const GR = sea ? (sk === 'wi' ? ['#A0988D', '#C2BBB0', '#DDD8CE', '#EBE7DF'] : ['#B8925E', '#D6B67C', '#ECD39E', '#F5E2B6']) : grassR(sk), win = sk === 'wi', rnd = seeded(river ? 911 : 313), g = fit(FB.bg, u, v);
+    const hz = Math.round(v * .27), W = WATER[sea ? 'sea' : river ? 'river' : 'pond'];
+    const L = { u, v, hz, river, sea, sk, W };
     /* 하늘 */
     bands(g, 0, 0, u, hz, ['#83C3EF', '#97CEF3', '#ADDAF6', '#C4E5F8', '#D9F0F9'], .8);
     spr(g, 'scn:cloud:1', Math.round(u * .08), Math.round(hz * .55));
     spr(g, 'scn:cloud:3', Math.round(u * .62), Math.round(hz * .38));
+    if (sea) { /* 수평선: 먼 섬과 등대 */
+      const ix = Math.round(u * .7); for (let x = -16; x <= 16; x++) { const h = Math.round(4 * Math.sqrt(Math.max(0, 1 - (x / 16) ** 2))); R(g, ix + x, hz - h, 1, h + 1, mix('#5E9E48', HAZE, .55)); if (h) R(g, ix + x, hz - h, 1, 1, mix('#86BF52', HAZE, .5)); }
+      R(g, ix + 6, hz - 10, 2, 6, mix('#D9533F', HAZE, .4)); R(g, ix + 6, hz - 8, 2, 1, mix('#FFFFFF', HAZE, .3)); R(g, ix + 6, hz - 11, 2, 1, mix('#FAD867', HAZE, .2));
+    } else {
     /* 건너편 둑 */
-    const ft = x => hz - 3 - Math.sin(x * .06 + (river ? 1 : 0)) * 1.6 - Math.sin(x * .021 + 2) * 1.5;
-    const CF = { body: mix(GR[2], HAZE, .3), hi: mix(GR[3], HAZE, .25), dk: mix(GR[1], HAZE, .3) };
-    for (let x = 0; x < u; x++) { const y = Math.round(ft(x)), yl = Math.round(ft(x - 1)); R(g, x, y, 1, hz - y + 1, CF.body); R(g, x, y, 1, 1, CF.hi); if (yl > y + 1) R(g, x, y, 1, yl - y, CF.hi); }
-    const far = [];
-    for (let x = 3; x < u; x += 6 + Math.round(rnd() * 8)) far.push([x, rnd()]);
-    for (const [x, r] of far) { if (r < .55) spr(g, mtree(sk, r < .3 ? 2 : (r * 6 | 0) % 2, 3), x, Math.round(ft(x)) + 2); }
-    if (river) { spr(g, 'scn:mh:2:3', Math.round(u * .3), Math.round(ft(u * .3)) + 2); spr(g, 'scn:mh:0:3', Math.round(u * .37), Math.round(ft(u * .37)) + 2); spr(g, 'scn:mh:1:3', Math.round(u * .72), Math.round(ft(u * .72)) + 2); }
-    else { spr(g, 'scn:mh:4:3', Math.round(u * .76), Math.round(ft(u * .76)) + 2); spr(g, 'scn:mh:3:3', Math.round(u * .25), Math.round(ft(u * .25)) + 2); }
+      const ft = x => hz - 3 - Math.sin(x * .06 + (river ? 1 : 0)) * 1.6 - Math.sin(x * .021 + 2) * 1.5;
+      const CF = { body: mix(GR[2], HAZE, .3), hi: mix(GR[3], HAZE, .25), dk: mix(GR[1], HAZE, .3) };
+      for (let x = 0; x < u; x++) { const y = Math.round(ft(x)), yl = Math.round(ft(x - 1)); R(g, x, y, 1, hz - y + 1, CF.body); R(g, x, y, 1, 1, CF.hi); if (yl > y + 1) R(g, x, y, 1, yl - y, CF.hi); }
+      const far = [];
+      for (let x = 3; x < u; x += 6 + Math.round(rnd() * 8)) far.push([x, rnd()]);
+      for (const [x, r] of far) { if (r < .55) spr(g, mtree(sk, r < .3 ? 2 : (r * 6 | 0) % 2, 3), x, Math.round(ft(x)) + 2); }
+      if (river) { spr(g, 'scn:mh:2:3', Math.round(u * .3), Math.round(ft(u * .3)) + 2); spr(g, 'scn:mh:0:3', Math.round(u * .37), Math.round(ft(u * .37)) + 2); spr(g, 'scn:mh:1:3', Math.round(u * .72), Math.round(ft(u * .72)) + 2); }
+      else { spr(g, 'scn:mh:4:3', Math.round(u * .76), Math.round(ft(u * .76)) + 2); spr(g, 'scn:mh:3:3', Math.round(u * .25), Math.round(ft(u * .25)) + 2); }
+    }
     /* 물가 + 물 */
     bands(g, 0, hz + 1, u, v - hz - 1, W, 1.35);
     for (let x = 0; x < u; x++) {
+      if (sea) { R(g, x, hz, 1, 1, mix(W[0], '#FFFFFF', .45)); continue; }
       const e = river ? (win ? '#B7B4B0' : PAL.d3) : ((x >> 1) + (x >> 3)) & 1 ? PAL.s4 : PAL.s3;
       R(g, x, hz, 1, 1, e); R(g, x, hz + 1, 1, 1, river ? (win ? '#8E8A88' : PAL.d2) : PAL.s2);
       if (((x * 7) % 5) < 3) R(g, x, hz + 2, 1, 1, mix(GR[1], W[0], .55));
@@ -328,7 +335,8 @@
     const wl = Math.round(u * .3), bt = x => v - Math.round(15 * (1 - Math.pow(x / wl, 1.7)));
     for (let x = 0; x < wl; x++) { const y = bt(x), yr = bt(x + 1); R(g, x, y, 1, v - y, GR[2]); R(g, x, y, 1, 1, GR[3]); if (yr > y + 1) R(g, x, y + 1, 1, yr - y - 1, GR[1]); R(g, x, y - 1, 1, 1, mix(GR[0], W[4], .4)); }
     for (let i = 0; i < 30; i++) { const x = (rnd() * wl) | 0, y = bt(x) + 2 + ((rnd() * 10) | 0); if (y < v) R(g, x, y, 1, 1, rnd() < .5 ? GR[1] : GR[3]); }
-    if (!win) { for (const x of [5, 12]) spr(g, 'flower:' + ((x * 3) % 8), x, bt(x) + 6); spr(g, 'tuft:1', 20, bt(20) + 6); }
+    if (sea) { spr(g, 'w:shell:0', 6, bt(6) + 6); spr(g, 'w:shell:2', 14, bt(14) + 7); spr(g, 'w:star', 21, bt(21) + 8); }
+    else if (!win) { for (const x of [5, 12]) spr(g, 'flower:' + ((x * 3) % 8), x, bt(x) + 6); spr(g, 'tuft:1', 20, bt(20) + 6); }
     /* 나무 부두 (오른쪽 아래) */
     const dx0 = u - Math.round(u * .2), dy0 = v - 10;
     R(g, dx0 + 2, dy0 + 2, u - dx0, 10, mix(W[5], '#0B2433', .35));
@@ -344,7 +352,7 @@
     L.rip = []; for (let i = 0; i < Math.round(u / 6); i++) { const y = hz + 4 + Math.round(Math.pow(rnd(), .8) * (v - hz - 6)), dpt = (y - hz) / (v - hz); const bi = Math.min(W.length - 1, Math.floor(Math.pow((y - hz) / (v - hz), 1 / 1.35) * W.length)); L.rip.push({ x: rnd() * u, y, len: 2 + Math.round(dpt * 5), ph: rnd() * 7, sp: 3 + dpt * 14, c: mix(W[bi], '#FFFFFF', .32), c2: mix(W[bi], '#FFFFFF', .6) }); }
     L.wAt = y => W[Math.max(0, Math.min(W.length - 1, Math.floor(Math.pow(Math.max(0, y - hz) / (v - hz), 1 / 1.35) * W.length)))];
     /* 소품: 수련 · 바위 · 갈대 */
-    L.props = river ? [['rock:1', .17, .42], ['rock:0', .7, .22], ['rock:2', .64, .8]] : [['lily:0', .19, .38], ['lily:1', .82, .48], ['lily:0', .68, .2], ['lily:1', .36, .74]];
+    L.props = sea ? [['w:buoy', .21, .34], ['rock:2', .76, .24], ['rock:1', .63, .8]] : river ? [['rock:1', .17, .42], ['rock:0', .7, .22], ['rock:2', .64, .8]] : [['lily:0', .19, .38], ['lily:1', .82, .48], ['lily:0', .68, .2], ['lily:1', .36, .74]];
     L.reeds = [[2, 0], [9, 1], [15, 0], [wl - 4, 1]].map(([x, k]) => [x, bt(Math.max(0, x)) + 3, k]);
     L.stars = []; for (let i = 0; i < 26; i++) L.stars.push([Math.round(rnd() * u), Math.round(rnd() * (hz - 4)), rnd() * 6]);
     L.ff = []; for (let i = 0; i < 6; i++) L.ff.push([rnd() * u, hz + 2 + rnd() * (v - hz) * .8, rnd() * 6]);
@@ -374,10 +382,10 @@
       if (c.width !== Wd || c.height !== Hd) { c.width = Wd; c.height = Hd; }
       if (c.style.imageRendering !== 'pixelated') c.style.imageRendering = 'pixelated';
       const k = Math.max(2, Math.round(Hd / 78)), u = Math.ceil(Wd / k), v = Math.ceil(Hd / k);
-      const river = (FS && FS.spot || marg) === 'river', sk = sKey();
+      const kind = (FS && FS.spot || marg), river = kind === 'river', sea = kind === 'sea', sk = sKey();
       let night = false; try { night = dayInfo().night > .5; } catch (e) { }
-      const key = u + 'x' + v + river + sk;
-      if (key !== FKEY) { FL = fishBuild(u, v, river, sk); FKEY = key; }
+      const key = u + 'x' + v + kind + sk;
+      if (key !== FKEY) { FL = fishBuild(u, v, river, sk, sea); FKEY = key; }
       const L = FL, g = fit(FB.out, u, v), t = performance.now() / 1000, hz = L.hz;
       g.drawImage(FB.bg.c, 0, 0);
       /* 물결 */
@@ -391,10 +399,10 @@
       /* 소품 */
       for (const [n, fx, fy] of L.props) {
         const x = Math.round(u * fx), y = Math.round(hz + 3 + (v - hz - 6) * fy);
-        if (river) { spr(g, n, x, y); const f = ((t * 3 + fx * 10) | 0) % 2; g.fillStyle = PAL.b6; g.fillRect(x - 5 - f, y + 1, 2, 1); g.fillRect(x + 4 + f, y + 1, 2, 1); g.fillRect(x - 2 + f * 2, y + 2, 2, 1); }
+        if (river || (sea && n[0] === 'r')) { spr(g, n, x, y); const f = ((t * 3 + fx * 10) | 0) % 2; g.fillStyle = PAL.b6; g.fillRect(x - 5 - f, y + 1, 2, 1); g.fillRect(x + 4 + f, y + 1, 2, 1); g.fillRect(x - 2 + f * 2, y + 2, 2, 1); }
         else { const b = Math.sin(t * .8 + fx * 9) > .7 ? 1 : 0; spr(g, n, x, y + b); }
       }
-      if (!river) { const x = Math.round(u * .19), y = Math.round(hz + 3 + (v - hz - 6) * .38); R(g, x, y - 2, 2, 1, 'p4'); R(g, x - 1, y - 1, 4, 1, 'p3'); R(g, x, y - 1, 1, 1, 'p5'); R(g, x, y, 2, 1, 'p2'); }
+      if (!river && !sea) { const x = Math.round(u * .19), y = Math.round(hz + 3 + (v - hz - 6) * .38); R(g, x, y - 2, 2, 1, 'p4'); R(g, x - 1, y - 1, 4, 1, 'p3'); R(g, x, y - 1, 1, 1, 'p5'); R(g, x, y, 2, 1, 'p2'); }
       /* 찌 · 물고기 */
       const ph = FS ? FS.ph : 'idle', bx0 = Math.round(u / 2), by0 = Math.round(v * .57);
       let bx = bx0, by = by0 + Math.round(Math.sin(t * 2.4) * .8);
@@ -442,7 +450,7 @@
         ring(g, bx0, by0 + 1, 4 + ((t * 2) % 1) * 9, 1.5 + ((t * 2) % 1) * 3, 'W', true);
       }
       /* 갈대 (앞쪽) */
-      if (sk !== 'wi') for (const [x, y, kk] of L.reeds) { const sway = Math.sin(t * 1.3 + x) > .6 ? 1 : 0; spr(g, 'reed:' + kk, x + sway, y); }
+      if (sk !== 'wi' && !L.sea) for (const [x, y, kk] of L.reeds) { const sway = Math.sin(t * 1.3 + x) > .6 ? 1 : 0; spr(g, 'reed:' + kk, x + sway, y); }
       /* 비 */
       let rain = 0; try { rain = G.rain > 0; } catch (e) { }
       if (rain) { g.fillStyle = 'rgba(214,230,255,.7)'; for (let i = 0; i < 46; i++) { const x = Math.round((i * 37.3 + t * 40) % (u + 10)) - 5, y = Math.round((i * 23.7 + t * 95) % (v + 6)) - 3; g.fillRect(x, y, 1, 2); g.fillRect(x - 1, y + 2, 1, 1); } g.fillStyle = PAL.b6; for (let i = 0; i < 8; i++) { const x = Math.round((i * 61.7) % u), y = hz + 4 + Math.round((i * 29.3) % (v - hz - 6)); if (Math.sin(t * 7 + i * 2) > .4) { g.fillRect(x - 1, y, 1, 1); g.fillRect(x + 1, y, 1, 1); g.fillRect(x, y - 1, 1, 1); } } }

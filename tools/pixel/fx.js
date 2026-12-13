@@ -339,7 +339,7 @@ fx_eq('umbrella', p => {
       if (x1 < -40 || y1 < -40 || x0 > BW + 40 || y0 > BH + 40) continue;
       /* 구름 덩어리 목록 */
       const puffs = [];
-      if (k === 'east') for (let y = -1; y <= r.y1 + 1; y += 1.3) { const o = Math.round(Math.sin(t * .6 + y) * 2); puffs.push([x0 + o, Math.round(by(y * TS)), Math.round((44 + Math.sin(y * 3) * 12) / 3), 13]); }
+      if (k === 'east' || k === 'sea') for (let y = -1; y <= r.y1 + 1; y += 1.3) { const o = Math.round(Math.sin(t * .6 + y) * 2); puffs.push([x0 + o, Math.round(by(y * TS)), Math.round((44 + Math.sin(y * 3) * 12) / 3), 13]); }
       else for (let x = -1; x <= r.x1 + 1; x += 1.3) { const o = Math.round(Math.sin(t * .6 + x) * 2); puffs.push([Math.round(bx(x * TS)), y0 + o, 13, Math.round((44 + Math.sin(x * 3) * 12) / 3)]); }
       const vis = puffs.filter(([x, y, rx, ry]) => x + rx > -2 && y + ry > -2 && x - rx < BW + 2 && y - ry < BH + 2);
       g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;

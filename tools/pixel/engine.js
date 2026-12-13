@@ -120,11 +120,39 @@ function pxGround(sk) {
   const SIDE = [[[30, 12.3], [31.2, 9.8], [31.6, 8.4]], [[34, 11.95], [36, 10], [36.4, 9.1]], [[29.8, 12.4], [29.4, 14.8]], [[26, 11.95], [28.3, 10.9]]];
   const GV = segIdx([VR], 1), GS2 = segIdx(SIDE, 1);
   /* 값 노이즈 */
-  const lat = new Map(); const L = (i, j, o) => { const k = (i * 7919 + j * 104729 + o * 31) | 0; let v = lat.get(k); if (v === undefined) { v = r(); lat.set(k, v); } return v; };
+  let sd2 = 4243; const r2 = () => (sd2 = (sd2 * 16807) % 2147483647) / 2147483647; let lr = r;
+  const lat = new Map(); const L = (i, j, o) => { const k = (i * 7919 + j * 104729 + o * 31) | 0; let v = lat.get(k); if (v === undefined) { v = lr(); lat.set(k, v); } return v; };
   const vn = (x, y, o) => { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy), a = L(i, j, o), b = L(i + 1, j, o), c = L(i, j + 1, o), d = L(i + 1, j + 1, o); return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy; };
   const hash = (x, y) => { let h = (x * 374761393 + y * 668265263) ^ 0x5bd1e995; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
   const POND = P.POND, cob = ['#A89D88', '#BDB29C', '#D0C6B0', '#E2DAC6', '#6E6656'].map(C);
-  for (let py = 0; py < H; py++) for (let px = 0; px < W; px++) {
+  /* 바닷가 (v9): 해안선은 행마다 미리 계산. 옛 폭(W0)까지 먼저 다 칠해서 기존 잔디 무늬가 그대로 나오게 */
+  const W0 = typeof WW0 === 'number' ? Math.min(W, WW0 * T) : W, SEA = typeof coastW === 'function';
+  const cWr = new Float32Array(H), cSr = new Float32Array(H);
+  if (SEA) for (let py = 0; py < H; py++) { const y = (py + .5) / T; cWr[py] = coastW(y); cSr[py] = coastS(y); }
+  const SEAC = (win ? ['#F4F8FB', '#A9CAD8', '#8AB2C8', '#6F9AB8', '#5A85A6', '#4A7292', '#3F6382'] : sk === 'au' ? ['#F4FCFF', '#92DCCF', '#66C4C6', '#48A6C4', '#3587B8', '#2D70A6', '#295C96'] : ['#F4FCFF', '#9BE5D4', '#6ED0CB', '#4DB3CC', '#3893C4', '#2D77B2', '#285FA0']).map(C);
+  const SAND = (win ? ['#CFC9BE', '#DDD8CE', '#EBE7DF', '#C2BBB0', '#B1AA9F', '#A0988D', '#F7FAFD'] : ['#E2C48A', '#ECD39E', '#F5E2B6', '#D6B67C', '#CBA770', '#B8925E', '#FBF0D2']).map(C);
+  const seaPx = (x, y, px, py, o, dp) => {
+    const cw = cWr[py] + (vn(x / 1.6, y / 1.6, 7) - .5) * .55, cs = cSr[py] + (vn(x / 2.3, y / 2.3, 8) - .5) * .7, d = x - cw;
+    if (d > 0) {
+      /* 바다: 얕은 청록 → 깊은 파랑 (경계는 바둑판 디더) */
+      const e = d + (hash(px, py * 5) - .5) * .06, TH = [.16, .6, 1.5, 2.9, 4.6, 6.6];
+      let k = 0; while (k < TH.length && e > TH[k]) k++;
+      if (k > 0 && k < TH.length && e - TH[k - 1] < .07 && ((px + py) & 1)) k--;
+      B[o] = SEAC[Math.min(SEAC.length - 1, k)];
+      return;
+    }
+    if (x <= cs) { if (x > cs - .12 && ((px + py) & 1)) B[o] = SAND[3]; return; }
+    /* 모래: 물가 쪽은 젖은 모래 */
+    if (d > -.13) { B[o] = SAND[5]; return; }
+    if (d > -.5) { B[o] = (d > -.3 || ((px + py) & 1)) ? SAND[4] : SAND[3]; return; }
+    if (dp < .64 && x < cs + .7 && hash(px, py) < 1 - (x - cs) / .7) { B[o] = dirt[3]; return; }
+    const v2 = vn(x / 1.2, y / 1.2, 9) + (hash(px >> 1, py >> 1) - .5) * .12;
+    B[o] = v2 < .36 ? SAND[0] : v2 < .66 ? SAND[1] : SAND[2];
+    if (x < cs + .14 && ((px + py) & 1)) B[o] = SAND[3];
+    if (win && vn(x / 2, y / 2, 10) > .62 && hash(px, py) < .85) B[o] = SAND[6];
+    else if (hash(px * 7, py * 3) < .025) B[o] = SAND[3];
+  };
+  for (const [xa, xb] of [[0, W0], [W0, W]]) { if (xa > 0) lr = r2; for (let py = 0; py < H; py++) for (let px = xa; px < xb; px++) {
     const x = (px + .5) / T, y = (py + .5) / T, o = py * W + px;
     /* 잔디 바탕 */
     const v = .6 * vn(x / 4, y / 4, 1) + .4 * vn(x / 1.3, y / 1.3, 2) + (ZONE(x, y) === 'forest' ? -.12 : ZONE(x, y) === 'meadow' ? .06 : 0);
@@ -145,7 +173,10 @@ function pxGround(sk) {
     /* 연못 */
     const pe2 = Math.sqrt(((x - POND.x) / 2.6) ** 2 + ((y - POND.y) / 1.7) ** 2);
     if (pe2 < 1.16) { const e = (pe2 - 1) * 1.7; B[o] = e < -1.0 ? water[1] : e < -.12 ? water[2] : e < -.05 ? water[3] : e < -.02 ? water[4] : e < .12 ? (hash(px >> 1, py >> 1) < .5 ? C('s4') : C('s3')) : e < .18 ? C('s2') : B[o]; }
-  }
+    /* 모래사장 · 바다 */
+    if (SEA && x > cSr[py] - .6) seaPx(x, y, px, py, o, dp);
+  } }
+  if (SEA && typeof pxSeaGround === 'function') pxSeaGround(B, W, H, T, sk, C, hash, cWr, cSr);
   /* 다리 (픽셀 판자) */
   const put = (px, py, c) => { if (px >= 0 && py >= 0 && px < W && py < H) B[py * W + px] = C(c); };
   for (const Bd of BRIDGES) {
@@ -155,17 +186,23 @@ function pxGround(sk) {
   }
   /* 잔디 결: 작은 풀잎 자국과 밝은 점 */
   const okG = (px, py) => { const v2 = B[py * W + px]; return gr.includes(v2); };
-  for (let i = 0; i < W * H / 90; i++) { const px = 1 + (r() * (W - 3)) | 0, py = 1 + (r() * (H - 2)) | 0; if (!okG(px, py) || !okG(px + 2, py) || !okG(px + 1, py - 1)) continue; const dk = gr[Math.max(0, gr.indexOf(B[py * W + px]) - 1)]; B[py * W + px] = dk; B[py * W + px + 2] = dk; B[(py - 1) * W + px + 1] = dk; }
-  for (let i = 0; i < W * H / 160; i++) { const px = (r() * W) | 0, py = (r() * H) | 0; if (!okG(px, py)) continue; B[py * W + px] = gr[3]; }
+  for (const [R, xa, xb] of [[r, 0, W0], [r2, W0, W]]) for (let i = 0; i < (xb - xa) * H / 90; i++) { const px = xa + 1 + (R() * (xb - xa - 3)) | 0, py = 1 + (R() * (H - 2)) | 0; if (!okG(px, py) || !okG(px + 2, py) || !okG(px + 1, py - 1)) continue; const dk = gr[Math.max(0, gr.indexOf(B[py * W + px]) - 1)]; B[py * W + px] = dk; B[py * W + px + 2] = dk; B[(py - 1) * W + px + 1] = dk; }
+  for (const [R, xa, xb] of [[r, 0, W0], [r2, W0, W]]) for (let i = 0; i < (xb - xa) * H / 160; i++) { const px = xa + (R() * (xb - xa)) | 0, py = (R() * H) | 0; if (!okG(px, py)) continue; B[py * W + px] = gr[3]; }
   /* 캔버스로 */
   const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
   const im = g.createImageData(W, H); new Uint32Array(im.data.buffer).set(B); g.putImageData(im, 0, 0);
   /* 꽃 · 풀 · 돌 스탬프 (자연 팩이 있으면) */
   g.imageSmoothingEnabled = false;
   const stamp = (name, x, y) => { const s = pxS(name); if (s) g.drawImage(s.c, Math.round(x * T - s.pax), Math.round(y * T - s.pay)); };
+  const WX0 = W0 / T;
   if (!win) {
-    for (let i = 0; i < 420; i++) { const x = r() * WW, y = r() * WH; if (!free(x, y) || riverD(x, y) < 1.2) continue; const q = r(); if (q < .55 && pxHas('tuft:0')) stamp('tuft:' + ((r() * 4) | 0), x, y); else if (pxHas('flower:0')) { const fc = (r() * 8) | 0; const n = 2 + (r() * 4) | 0; for (let k = 0; k < n; k++)stamp('flower:' + fc, x + (r() - .5) * 1.4, y + (r() - .5) * .8); } }
-    for (let i = 0; i < 70; i++) { const x = r() * WW, y = r() * WH; if (!free(x, y)) continue; if (pxHas('pebble:0')) stamp('pebble:' + ((r() * 2) | 0), x, y); }
+    for (let i = 0; i < 420; i++) { const x = r() * WX0, y = r() * WH; if (!free(x, y) || riverD(x, y) < 1.2) continue; const q = r(); if (q < .55 && pxHas('tuft:0')) stamp('tuft:' + ((r() * 4) | 0), x, y); else if (pxHas('flower:0')) { const fc = (r() * 8) | 0; const n = 2 + (r() * 4) | 0; for (let k = 0; k < n; k++)stamp('flower:' + fc, x + (r() - .5) * 1.4, y + (r() - .5) * .8); } }
+    for (let i = 0; i < 70; i++) { const x = r() * WX0, y = r() * WH; if (!free(x, y)) continue; if (pxHas('pebble:0')) stamp('pebble:' + ((r() * 2) | 0), x, y); }
+  }
+  /* 바닷가 초원: 꽃 · 풀 (따로 굴린 난수) + 모래 위 조개 · 바위 · 웅덩이 */
+  if (W > W0) {
+    if (!win) for (let i = 0; i < Math.round(420 * (W - W0) / W0); i++) { const x = WX0 + r2() * (WW - WX0), y = r2() * WH; if (!free(x, y)) continue; const q = r2(); if (q < .6 && pxHas('tuft:0')) stamp('tuft:' + ((r2() * 4) | 0), x, y); else if (pxHas('flower:0')) { const fc = [2, 3, 5, 6][(r2() * 4) | 0], n = 2 + (r2() * 3) | 0; for (let k = 0; k < n; k++) { const fx = x + (r2() - .5) * 1.4, fy = y + (r2() - .5) * .8; if (!inBeach(fx, fy)) stamp('flower:' + fc, fx, fy); } } }
+    if (typeof pxSeaStamps === 'function') pxSeaStamps(g, stamp, sk, r2);
   }
   /* 강가 갈대 · 수련 */
   for (let i = 0; i < 160; i++) { const k = (r() * (rivS.length - 1)) | 0, a = rivS[k], b = rivS[k + 1], u = r(), x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u, len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / len, ny = (b[0] - a[0]) / len, sg = r() < .5 ? -1 : 1; if (BRIDGES.some(B2 => Math.hypot(B2.x - x, B2.y - y) < B2.len * .7)) continue; const q = r(); if (q < .35 && !win && pxHas('reed:0')) stamp('reed:' + ((r() * 2) | 0), x + nx * sg * .82, y + ny * sg * .82); else if (q < .55 && !win && pxHas('lily:0')) stamp('lily:' + ((r() * 2) | 0), x + nx * sg * (r() * .4), y + ny * sg * (r() * .4)); }
@@ -215,13 +252,16 @@ function pxInstall() {
     if (o.face === 'blink') fr = 'i1';
     if (busy) fr = 'k' + (((t * 4) | 0) % 2); else if (mv) fr = 'w' + (((t * 8) | 0) % 4);
     let n = 'bot:' + k + ':' + fr; if (!pxHas(n)) n = 'bot:' + k + ':i0';
+    /* 착용 장비: 모자 · 손 도구 · 등 장비를 합친 프레임 (손에 짐을 들면 도구는 안 보임) */
+    const eq = o.eq; let sc = 1.7;
+    if (eq && typeof ac_botEqName === 'function') { const en = ac_botEqName(k, pxHas(n) ? n.split(':')[2] : 'i0', eq, !!o.hold); if (en) { n = en; if (eq.back === 'umbrella') sc = 1.5; } }
     if (g === PXCTX) {
             const m = g.getTransform(); g.save(); g.setTransform(1, 0, 0, 1, m.e, m.f);
       pxAt(g, n, o.flip === -1 ? -1 : 1, 0, -Math.round((mv ? 0 : (o.bob || 0)) / 3) - Math.round((o.puff || 0) * 8));
       const hold = o.hold; if (hold && pxHas('hold:' + hold)) pxAt(g, 'hold:' + hold, 1, (o.flip === -1 ? -7 : 7), -12);
       g.restore(); return;
     }
-    return pxDraw(g, n, 0, 0, o.flip === -1 ? -1 : 1, 1.7);
+    return pxDraw(g, n, 0, 0, o.flip === -1 ? -1 : 1, sc);
   };
   /* 사람 */
   const dp = drawPerson;

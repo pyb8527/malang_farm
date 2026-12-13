@@ -341,11 +341,15 @@
   BX.skinThumb = skinThumb;
   function refreshThumbs(k) {
     if (typeof pxHas !== 'function' || !pxHas('bot:' + k + ':i0')) return;
-    const ic = pxHas('bot:' + k + ':icon') ? 'bot:' + k + ':icon' : 'bot:' + k + ':i0';
+    const hat = eqHat(k), ic = pxHas('bot:' + k + ':icon') ? (typeof ac_botIconName === 'function' ? ac_botIconName(k, hat) : 'bot:' + k + ':icon') : 'bot:' + k + ':i0';
     TH.bot[k] = pxThumb(ic, 120, .8); if (TH.botL) TH.botL[k] = pxThumb('bot:' + k + ':i0', 240, .9);
     if (typeof TH.botL === 'object' && document.body) document.body.style.setProperty('--tipav', `url(${TH.bot.m})`);
   }
   BX.refreshThumbs = refreshThumbs;
+  /* 장비 모자가 아이콘에도 보이게: 바뀌면 썸네일 다시 그림 */
+  function eqHat(k) { const b = G.bots[k], u = b && b.eq && b.eq.hat, it = u && itemOf(u); return it ? it.id : ''; }
+  const HATS = {};
+  function watchHats() { for (const k of ORDER) { if (!G.bots[k]) continue; const h = eqHat(k); if (HATS[k] !== h) { const first = HATS[k] === undefined; HATS[k] = h; if (!first || h) refreshThumbs(k); } } }
   function setSkin(k, id) {
     const b = ensure(k); if (!b || !skinOpen(k, id)) return;
     b.skin = id; refreshThumbs(k);
@@ -456,6 +460,7 @@
     { const now = performance.now(); for (let i = SFX.length - 1; i >= 0; i--) if ((now - SFX[i].s) / 1000 > SFX[i].life) SFX.splice(i, 1); }
     uiT -= .016; if (uiT <= 0) {
       uiT = .25;
+      try { watchHats(); } catch (e) { }
       if (modal === 'bot' && botTab === 'job' && G.bots[marg]) { const b = G.bots[marg], s = SK[marg], bar = document.getElementById('bxskbar'), tx = document.getElementById('bxsktxt'); if (bar) bar.style.width = Math.round((1 - b.scd / s.cd) * 100) + '%'; if (tx) tx.textContent = b.scd > 0 ? '충전 중 · ' + cdTxt(b.scd) : '준비 완료 · 조건이 되면 자동 발동'; }
     }
     return r;
